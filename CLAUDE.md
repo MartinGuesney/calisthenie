@@ -1,0 +1,54 @@
+# Calisthénie — contexte du projet
+
+Application personnelle de suivi d'entraînement de calisthénie. Elle a été conçue et itérée dans claude.ai sous forme d'artifact (une seule page HTML hébergée par Claude). Ce dépôt sert à la rendre **autonome** : hébergée sur GitHub Pages, données dans Firebase, installable sur téléphone (PWA).
+
+L'utilisateur débute en développement et veut apprendre : explique tes choix simplement, avance par petites étapes testables, et propose un commit après chaque étape qui fonctionne.
+
+## Ce que fait l'appli (à ne pas casser)
+
+- **Mobile** (< 1000 px de large) : 3 séances en cycle, avec la séance suivante suggérée. Pendant une séance : séries à cocher, timers de repos et de maintien (enchaînement préparation → maintien → repos), validation d'un exercice ou de toute la séance, durée écoulée. Éditeur avec glisser-déposer tactile, appui long, circuits et swipe vers la droite pour retirer. Onglet Progrès avec courbes par exercice et historique. Minuteur libre, mode jour/nuit, séances de démo.
+- **Ordinateur** (≥ 1000 px) : les 3 séances côte à côte, un mode Éditer avec glisser-déposer à la souris (y compris d'une séance à l'autre), une fenêtre contextuelle pour modifier un exercice, et l'onglet Progrès sur deux colonnes qui défilent séparément. Pas de séance ni de timers sur ordinateur.
+- **Sons** : Web Audio par défaut, qui se mélange à la musique sur Chrome Android. L'option « Sonner écran verrouillé » génère une piste WAV jouée par un élément `<audio>` ; elle coupe les autres médias, c'est assumé. Le mode « Vibreur » existe parce que Firefox Android coupe la musique au moindre son.
+
+## Architecture actuelle
+
+Un seul fichier, `index.html` : le CSS dans des balises `<style>`, le JS dans un bloc `<script>` enveloppé dans `{ }`. Tout le rendu se fait par chaînes de caractères (`V.*` pour les vues mobiles, `SH.*` pour les feuilles ou fenêtres, `renderDesk()` pour l'ordinateur). Les actions passent par un seul écouteur de clic sur `document` et la table `A` (attribut `data-act`).
+
+### Données (JSON)
+
+Trois sortes de documents, rangés dans une collection propre à chaque utilisateur :
+
+- `program` : `{ library:[{id,name,type:'reps'|'hold'|'both',color,exec}], sessions:[{id,name,items:[item | circuit]}], settings:{autoRest,vol,sound,warm,lockSound,mode,lib,demo}, ts }`
+  - item : `{uid, ex, sets, reps, hold, load, band:''|'1'..'4', rest, note}` (ex = id dans `library`)
+  - circuit : `{circuit:true, id, name, color, items:[item]}`
+- `current` : la séance en cours (copie figée des exercices + `done[]` par série, `status`), avec `ts`
+- `w-<id>` : une séance terminée (même forme que `current`, avec `end`), et `demo:true` pour les séances de démo
+
+`normalize()` migre les anciennes formes (champ `settings.lib`, version 3). Garde-la.
+
+### Couche de stockage (la partie à remplacer)
+
+C'est **la seule partie liée à claude.ai**. Cherche dans le code :
+
+- le bloc `(async()=>{ ... window.claude.use('db') ... window.claude.use('user') ... })()` : il ouvre la collection `data/users/<id>` et s'abonne avec `col.onSnapshot(...)` ;
+- `queue()` / `flushAll()` : écritures une par une, avec `col.doc(id).set(body)` ou `.delete()` ;
+- `onRemote(snap)` : fusion des données reçues. Il lit `snap.docs[].id`, `.data()` et `snap.metadata.fromCache`. Les horodatages `ts`, `touch`, `seenW`, `delW` et `endedCur` empêchent qu'une copie en retard du serveur écrase une modification récente. C'était un vrai bug : **ne pas simplifier cette logique**.
+- un cache dans `localStorage` (clé `calis.v1`), qui sert aussi en hors ligne.
+
+Firestore a presque la même interface (`onSnapshot`, `doc().set()`, `metadata.fromCache`) : un petit adaptateur suffit, la logique de fusion reste telle quelle.
+
+## Cible
+
+1. **Firebase** (offre gratuite) : Authentication avec Google, plus Firestore. Chemin des données : `users/{uid}/docs/{docId}` (docId = `program`, `current`, `w-…`). Règles de sécurité : chacun ne lit et n'écrit que son propre `users/{uid}`.
+2. **Connexion** : un écran simple « Se connecter avec Google » au premier lancement. Ensuite, la synchro marche comme aujourd'hui, et le texte de synchro reste affiché en petit.
+3. **PWA** : `manifest.webmanifest` (nom, icônes 192/512, `display: standalone`, couleur de fond `#f7f5ef`) et un service worker qui met l'appli en cache pour l'hors ligne.
+4. **Hébergement** : GitHub Pages, depuis la branche `main`. Ajouter le domaine `<utilisateur>.github.io` aux domaines autorisés de Firebase Auth.
+5. **Nettoyage propre à claude.ai** : la gestion de `data-theme` posé par l'hôte (garder `data-mode`), le texte « Ouvre ce même lien sur ton téléphone », le code `window.claude`.
+6. **Migration des données** : l'utilisateur exportera ses données depuis la version claude.ai (« Copier mes données », du JSON `{program, workouts}`) et les importera avec le bouton « Importer », qui existe déjà.
+
+## Façon de travailler
+
+- Garder un seul `index.html` tant que c'est gérable ; le découper (css/js) seulement si l'utilisateur le demande.
+- La config Firebase (clé web publique) peut aller dans le code : ce n'est pas un secret, la protection vient des règles Firestore. Ne jamais committer de clé de service ou de compte admin.
+- Tester en local avec un petit serveur (`npx serve` ou `python -m http.server`), en vue mobile (outils de développement du navigateur) et en vue ordinateur.
+- Messages de commit et explications en français.
