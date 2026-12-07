@@ -20,7 +20,6 @@
    COLOUR and TYPE: papier #f7f5ef et encre neutre ; turquoise = validé, corail = maintien/alerte ; les couleurs vives restent aux circuits et exercices. Manrope.
    LAYOUT: une colonne mobile ; sur ordi, la même colonne dans un cadre de téléphone. */
 :root{color-scheme:light dark;--bg:light-dark(#f7f5ef,#151a18);--card:light-dark(#ffffff,#1f2523);--soft:light-dark(#eeebe3,#1b201e);--ink:light-dark(#333a38,#e9e7da);--acc:light-dark(#56605b,#c9c6b4);--on-acc:light-dark(#f7f5ef,#1b201e);--mute:light-dark(#777c74,#9ca49f);--line:light-dark(#e3dfd4,#2e3633);--teal:#00afb9;--coral:#f07167;--okbg:light-dark(#e1f4f1,#173836);--kobg:light-dark(#fde8e3,#3b2725);--stage:light-dark(#e9e6dd,#0b0e0d);--nbg:light-dark(#56605b,#24403d);--nink:light-dark(#f7f5ef,#f1efe2);--shadow:0 10px 30px -18px rgba(10,60,75,.45)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html:root[data-mode=light]{color-scheme:light!important;--bg:#f7f5ef!important;--card:#ffffff!important;--soft:#eeebe3!important;--ink:#333a38!important;--acc:#56605b!important;--on-acc:#f7f5ef!important;--mute:#777c74!important;--line:#e3dfd4!important;--okbg:#e1f4f1!important;--kobg:#fde8e3!important;--stage:#e9e6dd!important;--nbg:#56605b!important;--nink:#f7f5ef!important}
 html:root[data-mode=dark]{color-scheme:dark!important;--bg:#151a18!important;--card:#1f2523!important;--soft:#1b201e!important;--ink:#e9e7da!important;--acc:#c9c6b4!important;--on-acc:#1b201e!important;--mute:#9ca49f!important;--line:#2e3633!important;--okbg:#173836!important;--kobg:#3b2725!important;--stage:#0b0e0d!important;--nbg:#24403d!important;--nink:#f1efe2!important}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -36,11 +35,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <style>
 .stage{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .phone{position:relative;width:100%;height:100dvh;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;overflow:clip;padding-top:env(safe-area-inset-top)}
-.cap-desk{display:none}
 @media (min-width:640px) and (min-height:620px){
  body{background:var(--stage)}
  .phone{width:390px;height:min(844px,calc(100dvh - 90px));border-radius:48px;box-shadow:0 0 0 10px light-dark(#252b2a,#000),0 0 0 11px light-dark(#454b48,#2a302d),0 50px 90px -40px rgba(10,50,60,.6);padding-top:18px}
- .cap-desk{display:block;margin-top:26px;font-size:13px;color:var(--mute);text-align:center;max-width:390px}
 }
 #view{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:6px 20px 28px;scrollbar-width:none}
 #view::-webkit-scrollbar{display:none}
@@ -303,7 +300,6 @@ input[type=range]{flex:1;height:44px;accent-color:var(--teal);background:none}
 <div id="timer" role="timer"></div>
 <div id="toast" role="status"></div>
 </div>
-<p class="cap-desk">Aperçu mobile. Ouvre ce même lien sur ton téléphone pour l'utiliser en séance.</p>
 <button class="todesk" id="todesk" data-act="ddesk" hidden>Vue ordinateur</button>
 </div>
 <style>
@@ -495,9 +491,8 @@ let memMode='';
 const getMode=()=>{if(memMode)return memMode;try{const m=localStorage.getItem('calis.mode');if(m)return m}catch(e){}return(P.settings&&P.settings.mode)||''};
 function setMode(m){memMode=m;try{localStorage.setItem('calis.mode',m)}catch(e){}P.settings.mode=m;saveProgram();applyMode()}
 function applyMode(){const m=getMode(),r=document.documentElement;if(m)r.dataset.mode=m;else delete r.dataset.mode}
-const isDark=()=>{const m=getMode();if(m)return m==='dark';const t=document.documentElement.dataset.theme;if(t)return t==='dark';return matchMedia('(prefers-color-scheme: dark)').matches};
+const isDark=()=>{const m=getMode();if(m)return m==='dark';return matchMedia('(prefers-color-scheme: dark)').matches};
 applyMode();
-new MutationObserver(()=>{const m=getMode();if(m&&document.documentElement.dataset.mode!==m)document.documentElement.dataset.mode=m}).observe(document.documentElement,{attributes:true});
 const ui={view:C?'workout':'home',editIdx:0,exId:null,finChoice:'ok',confirmDel:null,tset:false,addTo:null,libDel:null};
 
 /* ---------- Stockage : appareil + compte ---------- */
@@ -543,12 +538,13 @@ function onRemote(snap){
 /* Connexion Firebase. Le script module (plus bas) pose window.fb puis envoie l'événement fb-ready.
    Les scripts module s'exécutent après celui-ci : on attend donc l'événement. */
 const fbReady=window.fb?Promise.resolve(window.fb):new Promise(r=>addEventListener('fb-ready',()=>r(window.fb),{once:true}));
+let acct='';/* e-mail du compte connecté, affiché dans les Réglages */
 function showLogin(on,msg){$('#login').hidden=!on;$('#login-err').textContent=msg||''}
 fbReady.then(fb=>{
  $('#login-btn').onclick=async()=>{showLogin(true);try{await fb.signIn()}catch(e){showLogin(true,'Connexion impossible ('+(e.code||e.message)+'). Réessaie.')}};
  fb.onUser(u=>{
-  if(!u){setSync('local');showLogin(true);return}
-  showLogin(false);if(col)return;
+  if(!u){acct='';setSync('local');showLogin(true);return}
+  acct=u.email||'';showLogin(false);if(sheetLive)refreshSheet();if(col)return;
   col=fb.col(u.uid);setSync('sync');
   const t=setTimeout(()=>{if(!synced)setSync('slow')},10000);
   col.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);onRemote(s)},()=>{clearTimeout(t);setSync('err')});
@@ -639,7 +635,7 @@ V.edit=()=>{const s=curS();
  <div class="adds"><button class="add" data-act="addex">${I.plus}Exercice</button><button class="add" data-act="addcirc">${I.plus}Circuit</button></div>`};
 
 const backup=()=>({app:'calisthenie',version:2,program:P,workouts:W});
-const settingsHTML=()=>`<div class="srow" style="margin:6px 0 8px"><span>Échauffement (min)</span><div class="step"><button data-act="warm" data-d="-5" aria-label="Moins">−</button><b>${+P.settings.warm||0}</b><button data-act="warm" data-d="5" aria-label="Plus">+</button></div></div><label class="tog" style="margin:6px 0 16px"><input type="checkbox" data-set="lockSound" ${P.settings.lockSound?'checked':''}><span></span>Sonner écran verrouillé</label>${desk?`<div class="two"><button class="btn soft" data-act="exportfile">Exporter un fichier</button><button class="btn soft" data-act="importfile">Importer un fichier</button></div>`:`<div class="two"><button class="btn soft" data-act="export">Copier mes données</button><button class="btn soft" data-act="import">Importer</button></div>`}`;
+const settingsHTML=()=>`<div class="srow" style="margin:6px 0 8px"><span>Échauffement (min)</span><div class="step"><button data-act="warm" data-d="-5" aria-label="Moins">−</button><b>${+P.settings.warm||0}</b><button data-act="warm" data-d="5" aria-label="Plus">+</button></div></div><label class="tog" style="margin:6px 0 16px"><input type="checkbox" data-set="lockSound" ${P.settings.lockSound?'checked':''}><span></span>Sonner écran verrouillé</label>${desk?`<div class="two"><button class="btn soft" data-act="exportfile">Exporter un fichier</button><button class="btn soft" data-act="importfile">Importer un fichier</button></div>`:`<div class="two"><button class="btn soft" data-act="export">Copier mes données</button><button class="btn soft" data-act="import">Importer</button></div>`}${acct?`<p class="sub" style="margin:18px 2px 0">Connecté : ${esc(acct)}</p><button class="btn ghost" style="margin-top:4px" data-act="logout">Se déconnecter</button>`:''}`;
 /* ---------- Feuilles ---------- */
 const head=t=>`<div class="sh-h"><h2 id="shTitle">${esc(t)}</h2><button class="icon" data-act="close" aria-label="Fermer">${I.x}</button></div>`;
 const SH={};
@@ -895,6 +891,11 @@ const A={
  libyes:d=>{const id=d.id,e=lib(id);P.library=P.library.filter(x=>x.id!==id);P.sessions.forEach(s=>{s.items=s.items.filter(x=>x.circuit||x.ex!==id);s.items.forEach(x=>{if(x.circuit)x.items=x.items.filter(y=>y.ex!==id)})});
   ui.libDel=null;saveProgram();render();reAdd();toast('« '+(e?e.name:'Exercice')+' » supprimé')},
  /* Sur ordinateur : la sauvegarde est un vrai fichier .json (téléchargé, ou choisi pour l'import) */
+ /* Déconnexion : on attend que tout soit envoyé, puis on efface la copie locale (calis.v1)
+    pour qu'un autre compte ne récupère pas ces données, et on recharge la page. */
+ logout:async()=>{if(Object.keys(pend).length||inflight.size||Object.values(dirty).some(Boolean)){toast('Synchronisation en cours : réessaie quand tu as du réseau');return}
+  try{await window.fb.signOut()}catch(e){toast('Déconnexion impossible');return}
+  try{localStorage.removeItem(KEY)}catch(e){}location.reload()},
  exportfile:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(backup(),null,1)],{type:'application/json'}));
   a.download='calisthenie-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Fichier téléchargé')},
  importfile:()=>{const f=document.createElement('input');f.type='file';f.accept='.json,application/json';
@@ -999,7 +1000,7 @@ const db = initializeFirestore(app, {
   ignoreUndefinedProperties: true
 });
 
-// Adaptateur : même interface que l'ancienne base de claude.ai (doc().set/delete, onSnapshot).
+// Adaptateur : la petite interface qu'attend le reste du code (doc().set/delete, onSnapshot).
 function userCol(uid) {
   const c = collection(db, 'users', uid, 'docs');
   return {
