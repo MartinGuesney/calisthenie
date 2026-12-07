@@ -204,7 +204,6 @@ textarea.notes.short{height:80px}textarea.notes{height:120px;font:500 15px/1.4 M
 </style>
 <style>
 /* Progrès + éditeur */
-.demo{display:flex;align-items:center;gap:12px;margin-bottom:12px;background:var(--soft);box-shadow:none}.demo b{display:block;font-size:14px}.demo small{display:block;color:var(--mute);font-size:12px}.dtag{font-style:normal;font-size:11px;font-weight:700;color:var(--mute);background:var(--soft);border-radius:999px;padding:2px 7px;vertical-align:2px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tile{background:var(--card);border-radius:20px;padding:14px 12px;box-shadow:var(--shadow)}
 .tile b{display:block;font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -521,7 +520,7 @@ function setSync(s){syncState=s;const e=$('#sync');if(e)e.textContent=SYNC[s]}
 let firstPass=true;const seenW=new Set(),delW=new Set(),seenCur=new Set(),endedCur=new Set(),touch={};
 function onRemote(snap){
  const docs={};snap.docs.forEach(d=>{docs[d.id]=d.data()});
- if(!synced){if(snap.metadata.fromCache)return;synced=true;setSync('ok');setTimeout(seedOnce,300);
+ if(!synced){if(snap.metadata.fromCache)return;synced=true;setSync('ok');
   if(!docs.program)queue('program',clone(P));
   W.forEach(w=>{if(!docs[w.id])queue(w.id,clone(w))});
   if(C&&!docs.current)queue('current',clone(C));}
@@ -579,7 +578,7 @@ const dot=c=>c?`<span class="xd" style="background:${col6(c,'#999999')}"></span>
 /* Durée : moyenne de tes 3 dernières vraies séances si elles existent, sinon calcul
    (exécution + ~35 s de mise en place par série + repos, 20 s de transition dans un circuit) ; + échauffement */
 function estSec(s){let t=0;flat(s).forEach(it=>{const ty=exType(it.ex),work=ty==='hold'?it.hold:it.reps*4+(ty==='both'?it.hold:0);t+=it.sets*(work+35+(it.rest>0?it.rest:20))});return t}
-const realW=sid=>W.filter(w=>w.sid===sid&&w.end&&!w.demo&&w.end-w.start>5*60000);
+const realW=sid=>W.filter(w=>w.sid===sid&&w.end&&w.end-w.start>5*60000);
 function estMin(s){const h=realW(s.id).slice(-3),warm=+P.settings.warm||0;const m=h.length?h.reduce((a,w)=>a+(w.end-w.start),0)/h.length/60000:estSec(s)/60;return Math.max(5,Math.round((m+warm)/5)*5)}
 const fmtMin=m=>m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');
 function suggest(){const d=W.filter(w=>w.end).sort((a,b)=>b.end-a.end)[0];if(!d)return 0;const i=P.sessions.findIndex(s=>s.id===d.sid);return i<0?0:(i+1)%P.sessions.length}
@@ -600,7 +599,7 @@ V.home=()=>{const n=suggest(),mon=midnight(Date.now())-((new Date().getDay()+6)%
  const byDay={};W.slice().sort((a,b)=>a.start-b.start).forEach(w=>{const i=P.sessions.findIndex(s=>s.id===w.sid);byDay[ymd(w.start)]=i<0?'✓':String(i+1)});
  const days='LMMJVSD'.split('').map((l,i)=>{const t=mon+i*864e5+3600e3,k=ymd(t);return{l,num:byDay[k],today:k===ymd(Date.now())}});
  const cnt=W.filter(w=>w.start>=mon).length;
- return`<div class="tbar"><button class="icon" data-act="theme" aria-label="${isDark()?'Passer en mode jour':'Passer en mode nuit'}">${isDark()?I.sun:I.moon}</button><button class="icon" data-act="timers" aria-label="Minuteur">${I.timer}</button><button class="pill" data-act="go" data-v="edit">${I.edit}Éditer</button></div><header class="top" style="padding-top:6px"><div><p class="sub">${esc(longDate(Date.now()))}</p><h1>Tes séances</h1></div></header>
+ return`<div class="tbar"><button class="icon" data-act="theme" aria-label="${isDark()?'Passer en mode jour':'Passer en mode nuit'}">${isDark()?I.sun:I.moon}</button><button class="icon" data-act="timers" aria-label="Minuteur">${I.timer}</button><button class="icon" data-act="dsettings" aria-label="Réglages">${I.gear}</button><button class="pill" data-act="go" data-v="edit">${I.edit}Éditer</button></div><header class="top" style="padding-top:6px"><div><p class="sub">${esc(longDate(Date.now()))}</p><h1>Tes séances</h1></div></header>
  ${C?`<button class="resume" data-act="go" data-v="workout"><span class="pulse"></span><span class="grow"><b>${esc(C.sname)} en cours</b><small>Commencée il y a ${esc(fmtDur(Date.now()-C.start))}</small></span>${I.chev}</button>`:''}
  <div class="stack">${P.sessions.map((s,i)=>{const l=lastDone(s.id),nx=i===n,f=flat(s);return`<button class="sess ${nx?'next':''}" data-act="open" data-i="${i}"><span class="num">${i+1}</span><span class="grow"><span class="row1"><b>${esc(s.name)}</b>${nx?'<em class="tag">Suggérée</em>':''}</span><small>${f.length} exercices · ~${fmtMin(estMin(s))}${l?' · '+esc(rel(l)):''}</small><small class="names">${esc(f.slice(0,3).map(x=>exName(x.ex)).join(', '))}${f.length>3?'…':''}</small></span></button>`}).join('')}</div>
  <section class="card week"><div class="wk-h"><b>Cette semaine</b><small>${cnt} séance${cnt>1?'s':''}</small></div><div class="wk">${days.map(d=>`<span class="${d.num?'d':''} ${d.today?'t':''}"><i>${d.num?esc(d.num):''}</i>${d.l}</span>`).join('')}</div></section>
@@ -618,11 +617,11 @@ V.progress=()=>{const now=new Date(),month=W.filter(w=>{const d=new Date(w.start
  const last={};W.forEach(w=>w.items.forEach(it=>{if(it.done.some(x=>x!=null))last[it.ex]={t:w.start,it}}));
  const exs=Object.keys(last).sort((a,b)=>last[b].t-last[a].t);
  return`<header class="top"><div><p class="sub">Sur le long terme</p><h1>Progrès</h1></div></header>
- ${W.some(w=>w.demo)?`<div class="card demo"><span class="grow"><b>Séances de démonstration</b></span><button class="mb" data-act="demodel">Supprimer</button></div>`:''}<div class="tiles"><div class="tile"><b>${W.length}</b><small>séances au total</small></div><div class="tile"><b>${month}</b><small>ce mois-ci</small></div><div class="tile"><b>${pct}</b><small>objectifs atteints (10 dern.)</small></div></div>
+ <div class="tiles"><div class="tile"><b>${W.length}</b><small>séances au total</small></div><div class="tile"><b>${month}</b><small>ce mois-ci</small></div><div class="tile"><b>${pct}</b><small>objectifs atteints (10 dern.)</small></div></div>
  <h2 class="sec">Exercices</h2>${exs.length?exs.map(id=>{const s=series(id).slice(-12),mx=Math.max(...s.map(p=>p.total)),mn=Math.min(...s.map(p=>p.total)),r=mx-mn||1;
   const pts=s.map((p,i)=>`${s.length===1?40:i*80/(s.length-1)},${24-(p.total-mn)/r*20}`).join(' ');
   return`<button class="lrow" data-act="exo" data-id="${esc(id)}"><span class="grow"><b>${dot(lib(id)?.color)}${esc(lib(id)?.name||last[id].it.name)}</b><small>Dernière : ${esc(valsText(last[id].it))}</small></span><svg class="spark" viewBox="0 0 80 28" preserveAspectRatio="none"><polyline points="${s.length===1?'0,14 80,14':pts}"/></svg>${I.chev}</button>`}).join(''):'<p class="empty">Termine une première séance pour voir tes courbes ici.</p>'}
- <h2 class="sec">Historique</h2>${W.length?W.slice().reverse().slice(0,60).map(w=>{const d=new Date(w.start),ok=w.items.filter(i=>i.status==='ok').length;return`<button class="lrow" data-act="hist" data-id="${esc(w.id)}"><span class="dchip"><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString('fr-FR',{month:'short'}))}</small></span><span class="grow"><b>${esc(w.sname)}${w.demo?' <em class="dtag">démo</em>':''}</b><small>${esc(fmtDur(w.end-w.start))} · ${ok}/${w.items.length} objectifs</small></span>${I.chev}</button>`}).join(''):'<p class="empty">Aucune séance enregistrée pour l’instant.</p>'}`};
+ <h2 class="sec">Historique</h2>${W.length?W.slice().reverse().slice(0,60).map(w=>{const d=new Date(w.start),ok=w.items.filter(i=>i.status==='ok').length;return`<button class="lrow" data-act="hist" data-id="${esc(w.id)}"><span class="dchip"><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString('fr-FR',{month:'short'}))}</small></span><span class="grow"><b>${esc(w.sname)}</b><small>${esc(fmtDur(w.end-w.start))} · ${ok}/${w.items.length} objectifs</small></span>${I.chev}</button>`}).join(''):'<p class="empty">Aucune séance enregistrée pour l’instant.</p>'}`};
 
 V.exo=()=>{const s=series(ui.exId);if(!s.length)return V.progress();const L=s[s.length-1],F=s[0],h=L.it.type==='hold',u=h?' s':' reps',d=L.total-F.total;
  return`<header class="top"><button class="icon" data-act="go" data-v="progress" aria-label="Retour">${I.back}</button><h1 class="h2 grow center">${esc(lib(ui.exId)?.name||L.it.name)}</h1><span class="icon"></span></header>
@@ -637,10 +636,10 @@ V.edit=()=>{const s=curS();
  <label class="field"><span>Nom de la séance</span><input data-f="sname" value="${esc(s.name)}" maxlength="40"></label>
  <div id="elist">${s.items.map(e=>e.circuit?`<section class="cg" data-g="${esc(e.id)}" style="--cc:${col6(e.color,'#00afb9')}"><div class="cg-h"><button class="grip" aria-label="Déplacer le circuit">${I.grip}</button><button class="cg-t" data-act="gedit" data-g="${esc(e.id)}">${e.name?esc(e.name):'<em>Circuit sans nom</em>'}</button></div><div class="cg-list">${e.items.map(ebHTML).join('')}<p class="cg-empty">Glisse des exercices ici</p></div><button class="cg-add" data-act="addex" data-g="${esc(e.id)}">${I.plus}Exercice</button></section>`:ebHTML(e)).join('')}</div>
  ${s.items.length?'':'<p class="empty">Aucun exercice dans cette séance.</p>'}
- <div class="adds"><button class="add" data-act="addex">${I.plus}Exercice</button><button class="add" data-act="addcirc">${I.plus}Circuit</button></div>
- <section class="card data"><b>Réglages</b>${settingsHTML()}</section>`};
+ <div class="adds"><button class="add" data-act="addex">${I.plus}Exercice</button><button class="add" data-act="addcirc">${I.plus}Circuit</button></div>`};
 
-const settingsHTML=()=>`<div class="srow" style="margin:6px 0 8px"><span>Échauffement (min)</span><div class="step"><button data-act="warm" data-d="-5" aria-label="Moins">−</button><b>${+P.settings.warm||0}</b><button data-act="warm" data-d="5" aria-label="Plus">+</button></div></div><label class="tog" style="margin:6px 0 16px"><input type="checkbox" data-set="lockSound" ${P.settings.lockSound?'checked':''}><span></span>Sonner écran verrouillé</label><div class="two"><button class="btn soft" data-act="export">Copier mes données</button><button class="btn soft" data-act="import">Importer</button></div>${W.some(w=>w.demo)?'<button class="btn ghost danger" style="margin-top:8px" data-act="demodel">Supprimer les séances de démo</button>':'<button class="btn ghost" style="margin-top:8px" data-act="demoadd">Ajouter des séances de démo</button>'}`;
+const backup=()=>({app:'calisthenie',version:2,program:P,workouts:W});
+const settingsHTML=()=>`<div class="srow" style="margin:6px 0 8px"><span>Échauffement (min)</span><div class="step"><button data-act="warm" data-d="-5" aria-label="Moins">−</button><b>${+P.settings.warm||0}</b><button data-act="warm" data-d="5" aria-label="Plus">+</button></div></div><label class="tog" style="margin:6px 0 16px"><input type="checkbox" data-set="lockSound" ${P.settings.lockSound?'checked':''}><span></span>Sonner écran verrouillé</label>${desk?`<div class="two"><button class="btn soft" data-act="exportfile">Exporter un fichier</button><button class="btn soft" data-act="importfile">Importer un fichier</button></div>`:`<div class="two"><button class="btn soft" data-act="export">Copier mes données</button><button class="btn soft" data-act="import">Importer</button></div>`}`;
 /* ---------- Feuilles ---------- */
 const head=t=>`<div class="sh-h"><h2 id="shTitle">${esc(t)}</h2><button class="icon" data-act="close" aria-label="Fermer">${I.x}</button></div>`;
 const SH={};
@@ -832,15 +831,6 @@ function holdSet(it,i){const u=it.uid,lbl=it.name+(i!=null?' · série '+(i+1):'
 
 function snapSession(s){const circ={},list=[];s.items.forEach(e=>{if(e.circuit){circ[e.id]={name:e.name,color:e.color};e.items.forEach(x=>list.push([x,e.id]))}else list.push([e,null])});
  return{circuits:circ,items:list.map(([x,g])=>{const e=lib(x.ex)||{name:'Exercice',type:'reps',color:''};return{uid:x.uid,ex:x.ex,cg:g,name:e.name,type:e.type,color:e.color||'',sets:x.sets,reps:x.reps,hold:x.hold,load:x.load,band:x.band,rest:x.rest,note:x.note||'',exec:e.exec||'',done:Array(x.sets).fill(null),status:null}})}}
-/* Séances de démonstration : 8 semaines lun/mer/ven, progression régulière avec du bruit */
-function seedDemo(){const now=new Date(),days=[];for(let d=56;d>=1;d--){const t=new Date(now);t.setDate(now.getDate()-d);const wd=t.getDay();if(([1,3,5].includes(wd)&&Math.random()>.12)||(wd===6&&Math.random()<.12))days.push(t)}
- const out=days.map((t,n)=>{const s=P.sessions[n%P.sessions.length],pr=n/Math.max(1,days.length-1);t.setHours(18,15+Math.floor(Math.random()*40),0,0);const start=t.getTime(),snap=snapSession(s);
-  snap.items.forEach(it=>{const h=it.type==='hold',tg=h?it.hold:it.reps,lo=tg*.7,hi=tg*1.22;
-   it.done=it.done.map((_,k)=>{let v=lo+(hi-lo)*pr+(Math.random()-.5)*(h?6:2)-k*(h?1.5:.4);v=h?Math.max(5,Math.round(v/5)*5):Math.max(1,Math.round(v));return v});
-   it.status=it.done.every(v=>v>=tg)?'ok':'ko'});
-  return Object.assign({id:'w-demo-'+n+'-'+rid(),demo:true,sid:s.id,sname:s.name,start,end:start+estSec(s)*1000*(.92+Math.random()*.2)},snap)});
- W=W.concat(out).sort((a,b)=>a.start-b.start);P.settings.demo=1;saveProgram();out.forEach(w=>saveWorkout(w));render()}
-let seeded=false;function seedOnce(){if(seeded)return;seeded=true;if(!P.settings.demo)seedDemo()}
 
 /* ---------- Actions ---------- */
 const A={
@@ -870,8 +860,6 @@ const A={
  timers:()=>openSheet(SH.timers),
  theme:()=>{setMode(isDark()?'light':'dark');render()},
  warm:d=>{P.settings.warm=Math.max(0,Math.min(60,(+P.settings.warm||0)+(+d.d)));saveProgram();render();refreshSheet()},
-  demoadd:()=>{seedDemo();refreshSheet();toast('Séances de démo ajoutées')},
- demodel:()=>{const ds=W.filter(w=>w.demo);W=W.filter(w=>!w.demo);ds.forEach(w=>saveWorkout(w,true));P.settings.demo=2;saveProgram();render();refreshSheet();toast('Séances de démo supprimées')},
  undo:()=>{const f=ui.undo;ui.undo=null;$('#toast').classList.remove('show');if(f)f()},
  free:d=>{closeSheet();const s=+d.s;startTimer('free',s,s<60?s+' secondes':(s/60)+' minute'+(s>60?'s':''))},
  't-pause':()=>{if(!T)return;unlockAudio();if(T.paused!=null){T.end=Date.now()+T.paused*1000;T.paused=null}else T.paused=remT();drawTimer();syncAudio()},
@@ -906,7 +894,12 @@ const A={
  libno:()=>{ui.libDel=null;reAdd()},
  libyes:d=>{const id=d.id,e=lib(id);P.library=P.library.filter(x=>x.id!==id);P.sessions.forEach(s=>{s.items=s.items.filter(x=>x.circuit||x.ex!==id);s.items.forEach(x=>{if(x.circuit)x.items=x.items.filter(y=>y.ex!==id)})});
   ui.libDel=null;saveProgram();render();reAdd();toast('« '+(e?e.name:'Exercice')+' » supprimé')},
- export:()=>{const txt=JSON.stringify({app:'calisthenie',version:2,program:P,workouts:W});
+ /* Sur ordinateur : la sauvegarde est un vrai fichier .json (téléchargé, ou choisi pour l'import) */
+ exportfile:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(backup(),null,1)],{type:'application/json'}));
+  a.download='calisthenie-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Fichier téléchargé')},
+ importfile:()=>{const f=document.createElement('input');f.type='file';f.accept='.json,application/json';
+  f.onchange=async()=>{const file=f.files[0];if(!file)return;const txt=await file.text();openSheet(SH.imp);$('#imp').value=txt};f.click()},
+ export:()=>{const txt=JSON.stringify(backup());
   try{navigator.clipboard.writeText(txt).then(()=>toast('Données copiées'),()=>openSheet(SH.text('Tes données',txt)))}catch(e){openSheet(SH.text('Tes données',txt))}},
  import:()=>openSheet(SH.imp),
  doimport:()=>{const er=$('#imperr');try{const o=JSON.parse($('#imp').value);if(!o||!o.program||!Array.isArray(o.program.sessions))throw 0;

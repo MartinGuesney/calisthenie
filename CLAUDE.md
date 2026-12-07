@@ -6,8 +6,8 @@ L'utilisateur débute en développement et veut apprendre : explique tes choix s
 
 ## Ce que fait l'appli (à ne pas casser)
 
-- **Mobile** (< 1000 px de large) : 3 séances en cycle, avec la séance suivante suggérée. Pendant une séance : séries à cocher, timers de repos et de maintien (enchaînement préparation → maintien → repos), validation d'un exercice ou de toute la séance, durée écoulée. Éditeur avec glisser-déposer tactile, appui long, circuits et swipe vers la droite pour retirer. Onglet Progrès avec courbes par exercice et historique. Minuteur libre, mode jour/nuit, séances de démo.
-- **Ordinateur** (≥ 1000 px) : les 3 séances côte à côte, un mode Éditer avec glisser-déposer à la souris (y compris d'une séance à l'autre), une fenêtre contextuelle pour modifier un exercice, et l'onglet Progrès sur deux colonnes qui défilent séparément. Pas de séance ni de timers sur ordinateur.
+- **Mobile** (< 1000 px de large) : 3 séances en cycle, avec la séance suivante suggérée. Pendant une séance : séries à cocher, timers de repos et de maintien (enchaînement préparation → maintien → repos), validation d'un exercice ou de toute la séance, durée écoulée. Éditeur avec glisser-déposer tactile, appui long, circuits et swipe vers la droite pour retirer. Onglet Progrès avec courbes par exercice et historique. Minuteur libre, mode jour/nuit. Réglages (roue crantée de l'accueil, comme sur ordinateur) : échauffement, son écran verrouillé, « Copier mes données » et « Importer » (par le presse-papiers).
+- **Ordinateur** (≥ 1000 px) : les 3 séances côte à côte, un mode Éditer avec glisser-déposer à la souris (y compris d'une séance à l'autre), une fenêtre contextuelle pour modifier un exercice, des Réglages avec export et import par fichier `.json` (« Exporter un fichier », « Importer un fichier »), et l'onglet Progrès sur deux colonnes qui défilent séparément. Pas de séance ni de timers sur ordinateur.
 - **Sons** : Web Audio par défaut, qui se mélange à la musique sur Chrome Android. L'option « Sonner écran verrouillé » génère une piste WAV jouée par un élément `<audio>` ; elle coupe les autres médias, c'est assumé. Le mode « Vibreur » existe parce que Firefox Android coupe la musique au moindre son.
 
 ## Architecture actuelle
@@ -22,7 +22,7 @@ Trois sortes de documents, rangés dans une collection propre à chaque utilisat
   - item : `{uid, ex, sets, reps, hold, load, band:''|'1'..'4', rest, note}` (ex = id dans `library`)
   - circuit : `{circuit:true, id, name, color, items:[item]}`
 - `current` : la séance en cours (copie figée des exercices + `done[]` par série, `status`), avec `ts`
-- `w-<id>` : une séance terminée (même forme que `current`, avec `end`), et `demo:true` pour les séances de démo
+- `w-<id>` : une séance terminée (même forme que `current`, avec `end`). (Les séances de démo ont été retirées ; `settings.demo` et `demo:true` peuvent rester dans d'anciennes données, sans effet.)
 
 `normalize()` migre les anciennes formes (champ `settings.lib`, version 3). Garde-la.
 
