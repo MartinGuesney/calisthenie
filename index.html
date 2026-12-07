@@ -301,6 +301,21 @@ input[type=range]{flex:1;height:44px;accent-color:var(--teal);background:none}
 <button class="todesk" id="todesk" data-act="ddesk" hidden>Vue ordinateur</button>
 </div>
 <style>
+/* Écran de connexion, au premier lancement */
+#login{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center}
+#login[hidden]{display:none}
+#login h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.01em}
+#login p{margin:0;color:var(--mute);max-width:320px}
+#login-btn{display:flex;align-items:center;gap:10px;height:52px;padding:0 24px;margin-top:10px;border-radius:18px;border:0;background:var(--acc);color:var(--on-acc);font-weight:700}
+#login-err{color:var(--coral);font-size:14px;min-height:1.4em}
+</style>
+<div id="login" hidden>
+<h1>Calisthénie</h1>
+<p>Connecte-toi pour retrouver tes séances sur tous tes appareils.</p>
+<button id="login-btn">Se connecter avec Google</button>
+<p id="login-err" role="alert"></p>
+</div>
+<style>
 /* Version ordinateur : même données, même actions ; vue d'ensemble des séances côte à côte */
 #desk{position:fixed;inset:0;overflow:auto;background:var(--bg);display:none}
 body[data-layout=desk] #desk{display:block}body[data-layout=desk] .stage{display:none}
@@ -519,15 +534,20 @@ function onRemote(snap){
  firstPass=false;
  if(ch&&!drag&&!sw){saveLocal();if(ui.view==='workout'&&!C)ui.view='home';render();if(sheetLive)refreshSheet()}
 }
-(async()=>{try{
- if(!window.claude||!window.claude.use){setSync('local');setTimeout(seedOnce,0);return}
- const db=await window.claude.use('db'),user=await window.claude.use('user');
- const id=user?await user.id():null;
- if(!db||!id){setSync('local');setTimeout(seedOnce,0);return}
- col=db.collection('data/users/'+id);setSync('sync');
- const t=setTimeout(()=>{if(!synced)setSync('slow')},10000);
- col.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);onRemote(s)},()=>{clearTimeout(t);setSync('err')});
-}catch(e){setSync('local');setTimeout(seedOnce,0)}})();
+/* Connexion Firebase. Le script module (plus bas) pose window.fb puis envoie l'événement fb-ready.
+   Les scripts module s'exécutent après celui-ci : on attend donc l'événement. */
+const fbReady=window.fb?Promise.resolve(window.fb):new Promise(r=>addEventListener('fb-ready',()=>r(window.fb),{once:true}));
+function showLogin(on,msg){$('#login').hidden=!on;$('#login-err').textContent=msg||''}
+fbReady.then(fb=>{
+ $('#login-btn').onclick=async()=>{showLogin(true);try{await fb.signIn()}catch(e){showLogin(true,'Connexion impossible ('+(e.code||e.message)+'). Réessaie.')}};
+ fb.onUser(u=>{
+  if(!u){setSync('local');showLogin(true);return}
+  showLogin(false);if(col)return;
+  col=fb.col(u.uid);setSync('sync');
+  const t=setTimeout(()=>{if(!synced)setSync('slow')},10000);
+  col.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);onRemote(s)},()=>{clearTimeout(t);setSync('err')});
+ });
+});
 
 /* ---------- Outils ---------- */
 const lib=id=>P.library.find(e=>e.id===id);
@@ -955,6 +975,51 @@ phone.addEventListener('contextmenu',e=>{if(ui.view==='edit'&&e.target.closest('
 
 applyLayout();render();
 }
+</script>
+<script type="module">
+/* Firebase : connexion Google + base Firestore. Chemin des données : users/{uid}/docs/{docId}.
+   La config n'est pas secrète : ce sont les règles Firestore qui protègent les données. */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAPF1feKYIgodmQvSYeN4f_4xW5pFDAyFs",
+  authDomain: "calisthenie-6b6a6.firebaseapp.com",
+  projectId: "calisthenie-6b6a6",
+  storageBucket: "calisthenie-6b6a6.firebasestorage.app",
+  messagingSenderId: "762047981157",
+  appId: "1:762047981157:web:33c89093881950f469088c"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+// Cache persistant : les écritures faites hors ligne sont gardées et envoyées au retour du réseau.
+const db = initializeFirestore(app, {
+  localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+  ignoreUndefinedProperties: true
+});
+
+// Adaptateur : même interface que l'ancienne base de claude.ai (doc().set/delete, onSnapshot).
+function userCol(uid) {
+  const c = collection(db, 'users', uid, 'docs');
+  return {
+    doc: id => ({ set: body => setDoc(doc(c, id), body), delete: () => deleteDoc(doc(c, id)) }),
+    // includeMetadataChanges : on est prévenu quand les données passent du cache au serveur (fromCache)
+    onSnapshot: (next, err) => onSnapshot(c, { includeMetadataChanges: true }, next, err)
+  };
+}
+
+window.fb = {
+  onUser: cb => onAuthStateChanged(auth, cb),
+  col: userCol,
+  signIn: async () => {
+    const p = new GoogleAuthProvider();
+    try { await signInWithPopup(auth, p) }
+    catch (e) { if (e.code === 'auth/popup-blocked') await signInWithRedirect(auth, p); else throw e }
+  },
+  signOut: () => signOut(auth)
+};
+dispatchEvent(new Event('fb-ready'));
 </script>
 </body>
 </html>
