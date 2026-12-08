@@ -112,6 +112,18 @@ span.icon{background:none;box-shadow:none}
 .chk{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:none;display:grid;place-items:center;color:var(--mute);flex:none}
 .ex.ok{background:var(--okbg)}.ex.ok .chk{background:var(--teal);border-color:var(--teal);color:#fff}
 .ex.ko{background:var(--kobg)}.ex.ko .chk{background:var(--coral);border-color:var(--coral);color:#fff}
+/* Exercice passé (signe −) */
+.ex.skip{opacity:.62}.ex.skip .chk{background:var(--soft);border-color:var(--soft);color:var(--mute)}
+.add.solo{margin-top:12px}
+.nedit{display:flex;align-items:center;gap:6px;margin:12px 0 0;padding:6px 10px;border:0;border-radius:10px;background:none;color:var(--teal);font-weight:700;font-size:14px}.nedit .ic{width:16px;height:16px}
+/* Assiduité : un mois, une ligne de pastilles par semaine */
+.cal-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}.cal-h div{flex:1;text-align:center}.cal-h b{display:block;font-size:15px}.cal-h small{color:var(--mute);font-weight:600;font-size:13px}
+.cal-nav{width:38px;height:38px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;flex:none}.cal-nav:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 24px;row-gap:10px;text-align:center;font-size:11px;color:var(--mute);font-weight:600;align-items:center}
+.cal span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cal i{width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#fff}
+.cal .d i{background:var(--teal)}.cal .t{color:var(--ink)}.cal .t i{box-shadow:inset 0 0 0 2px var(--ink)}.cal .o{opacity:.3}
+.cal .wn{align-self:start;line-height:28px;font-size:13px;font-weight:800;color:var(--ink)}.cal .wn.z{color:var(--mute);opacity:.5}
 .wg{border-radius:28px;padding:8px;background:color-mix(in srgb,var(--cc) 13%,var(--bg));border:2px solid color-mix(in srgb,var(--cc) 50%,transparent)}
 .wg .stack{gap:8px}.wg .ex{box-shadow:none}
 .wg-n{margin:4px 10px 8px;font-size:13px;font-weight:800;color:color-mix(in srgb,var(--cc) 70%,var(--ink))}
@@ -192,7 +204,7 @@ textarea.notes.short{height:80px}textarea.notes{height:120px;font:500 15px/1.4 M
 .hrow b{display:block;font-size:15px}.hrow small{color:var(--mute);font-size:13px}
 .st{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);flex:none}
 .st .ic{width:16px;height:16px}
-.hrow.ok .st{background:var(--teal);color:#fff}.hrow.ko .st{background:var(--coral);color:#fff}
+.hrow.ok .st{background:var(--teal);color:#fff}.hrow.ko .st{background:var(--coral);color:#fff}.hrow.skip{opacity:.62}
 .hl{margin:12px 0 18px}
 .presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 6px}
 .pre{height:96px;border-radius:22px;border:0;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
@@ -279,9 +291,11 @@ body.is-drag,body.is-drag *{cursor:grabbing!important}
 .rnd{width:64px;height:64px;border-radius:50%;border:0;background:var(--soft);font-weight:800;font-size:15px;display:grid;place-items:center}
 .rnd.main{width:80px;height:80px;background:var(--tc);color:#fff}.rnd.main .ic{width:30px;height:30px}
 .tm-b{display:flex;gap:8px;margin-top:22px}.tm-b .btn{margin:0}
-.tgear{position:absolute;top:calc(env(safe-area-inset-top) + 16px);right:18px;width:44px;height:44px;border-radius:14px;border:0;background:var(--soft);color:var(--mute);display:grid;place-items:center}
+.tgear,.tmin{position:absolute;top:calc(env(safe-area-inset-top) + 16px);right:18px;width:44px;height:44px;border-radius:14px;border:0;background:var(--soft);color:var(--mute);display:grid;place-items:center}
+.tmin{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 22px);width:72px;height:48px;border-radius:16px}
 .tset{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));background:var(--card);border-radius:26px;padding:16px 18px 14px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45);text-align:left;animation:fi .2s}
-.tset b{display:block;font-size:14px;margin-bottom:2px}
+.tset b,.snd-l{display:block;font-size:14px;margin-bottom:2px;font-weight:800}
+.sndbox{margin-top:22px}.sndbox .seg{margin:8px 0 14px}.sndbox .seg button{font-size:13px;padding:4px 2px}
 .tset .seg{margin:8px 0 14px}.tset .seg button{font-size:13px;padding:4px 2px}
 .vol{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .vol .ic{color:var(--mute);width:20px;height:20px}
@@ -403,7 +417,7 @@ const col6=(c,d)=>/^#[0-9a-f]{6}$/i.test(c||'')?c:d;
 const ic=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const I={
  back:ic('<path d="M15 5l-7 7 7 7"/>'),chev:ic('<path d="M9 5l7 7-7 7"/>'),check:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
- x:ic('<path d="M6 6l12 12M18 6L6 18"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>'),edit:ic('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),
+ x:ic('<path d="M6 6l12 12M18 6L6 18"/>'),minus:ic('<path d="M6 12h12"/>'),shrink:ic('<path d="M7 6l5 5 5-5M7 13l5 5 5-5"/>'),plus:ic('<path d="M12 5v14M5 12h14"/>'),edit:ic('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),
  grip:ic('<g class="f"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></g>'),
  play:ic('<path class="f" d="M8 5.5v13l10.5-6.5z"/>'),pause:ic('<path d="M8.5 5v14M15.5 5v14"/>'),
  timer:ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>'),
@@ -467,7 +481,7 @@ const DEFAULT={
 
 const fixItem=x=>{const o=Object.assign({uid:rid(),sets:3,reps:10,hold:30,load:0,band:'',rest:90,note:''},x);if(!['','1','2','3','4'].includes(String(o.band)))o.band='';return o};
 function normalize(p){p=p&&typeof p==='object'?p:clone(DEFAULT);if(!Array.isArray(p.library))p.library=[];p.library.forEach(e=>{if(!e.type)e.type='reps';if(e.color==null)e.color=''});
- if(!Array.isArray(p.sessions)||!p.sessions.length)p.sessions=clone(DEFAULT.sessions);p.settings=Object.assign({autoRest:true,vol:.7,sound:'doux',warm:10,lockSound:false},p.settings||{});
+ if(!Array.isArray(p.sessions)||!p.sessions.length)p.sessions=clone(DEFAULT.sessions);p.settings=Object.assign({autoRest:true,vol:.7,sound:'doux',warm:10,lockSound:false,duck:true},p.settings||{});
  p.sessions.forEach((s,i)=>{s.id=s.id||'s'+(i+1);s.name=s.name??'Séance '+(i+1);s.items=(s.items||[]).map(e=>e&&e.circuit?{circuit:true,id:e.id||'c'+rid(),name:e.name||'',color:OLDC[e.color]||col6(e.color,'#00afb9'),items:(e.items||[]).map(fixItem)}:fixItem(e))});
  p.library.forEach(e=>{if(OLDC[e.color])e.color=OLDC[e.color]});
  if((p.settings.lib||1)<2){const OLD=['tr','po','ss','hb','di','ra','ps','ls','cu','pk','pf','pl'],MAP={tr:'n-pull',ss:'n-ssq',hb:'n-hbh',ra:'n-irow',ps:'n-pis',ls:'n-lsit',pk:'n-ppu',di:'n-rdip'};
@@ -493,7 +507,7 @@ function setMode(m){memMode=m;try{localStorage.setItem('calis.mode',m)}catch(e){
 function applyMode(){const m=getMode(),r=document.documentElement;if(m)r.dataset.mode=m;else delete r.dataset.mode}
 const isDark=()=>{const m=getMode();if(m)return m==='dark';return matchMedia('(prefers-color-scheme: dark)').matches};
 applyMode();
-const ui={view:C?'workout':'home',editIdx:0,exId:null,finChoice:'ok',confirmDel:null,tset:false,addTo:null,libDel:null};
+const ui={view:C?'workout':'home',editIdx:0,exId:null,finChoice:'ok',confirmDel:null,tset:false,addTo:null,libDel:null,addCur:false,calM:0,noteEdit:null};
 
 /* ---------- Stockage : appareil + compte ---------- */
 let col=null,synced=false,syncState='local';
@@ -533,7 +547,7 @@ function onRemote(snap){
   if(rc&&!endedCur.has(rc.id)){seenCur.add(rc.id);if(!C||(+rc.ts||0)>(+C.ts||0)||(firstPass&&rc.id===C.id&&(+rc.ts||0)>=(+C.ts||0))){if(JSON.stringify(rc)!==JSON.stringify(C)){C=clone(rc);ch=true}}}
   else if(!rc&&C&&seenCur.has(C.id)){C=null;ch=true}}
  firstPass=false;
- if(ch&&!drag&&!sw){saveLocal();if(ui.view==='workout'&&!C)ui.view='home';render();if(sheetLive)refreshSheet()}
+ if(ch&&!drag&&!sw){saveLocal();if(ui.view==='workout'&&!C)ui.view='home';render();if(sheetLive&&!$('#sheet').contains(document.activeElement))refreshSheet()}
 }
 /* Connexion Firebase. Le script module (plus bas) pose window.fb puis envoie l'événement fb-ready.
    Les scripts module s'exécutent après celui-ci : on attend donc l'événement. */
@@ -580,6 +594,7 @@ const fmtMin=m=>m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'
 function suggest(){const d=W.filter(w=>w.end).sort((a,b)=>b.end-a.end)[0];if(!d)return 0;const i=P.sessions.findIndex(s=>s.id===d.sid);return i<0?0:(i+1)%P.sessions.length}
 function lastDone(sid){let m=0;W.forEach(w=>{if(w.sid===sid&&w.end>m)m=w.end});return m}
 const citem=u=>C&&C.items.find(x=>x.uid===u);
+const counted=items=>items.filter(i=>i.status!=='skip');
 const curS=()=>P.sessions[ui.editIdx];
 const pitem=u=>flat(curS()).find(x=>x.uid===u);
 const pgroup=g=>curS().items.find(e=>e.circuit&&e.id===g);
@@ -589,10 +604,22 @@ function series(id){const out=[];W.slice().sort((a,b)=>a.start-b.start).forEach(
 function grouped(items,circ,card){let o='',i=0;while(i<items.length){const g=items[i].cg;if(!g||!circ||!circ[g]){o+=card(items[i]);i++;continue}let j=i;while(j<items.length&&items[j].cg===g)j++;const c=circ[g];
  o+=`<section class="wg" style="--cc:${col6(c.color,'#00afb9')}">${c.name?`<p class="wg-n">${esc(c.name)}</p>`:''}<div class="stack">${items.slice(i,j).map(card).join('')}</div></section>`;i=j}return o}
 
+/* Pour chaque jour où tu t'es entraîné : le numéro de la séance faite (ou ✓) */
+function dayMap(){const m={};W.slice().sort((a,b)=>a.start-b.start).forEach(w=>{const i=P.sessions.findIndex(s=>s.id===w.sid);m[ymd(w.start)]=i<0?'✓':String(i+1)});return m}
+/* Assiduité : le mois affiché (ui.calM = 0 pour ce mois-ci, -1 le précédent…), une ligne de pastilles par semaine */
+function calHTML(){const now=new Date(),f=new Date(now.getFullYear(),now.getMonth()+ui.calM,1),y=f.getFullYear(),mo=f.getMonth(),nd=new Date(y,mo+1,0).getDate(),off=(f.getDay()+6)%7;
+ const byDay=dayMap(),today=ymd(Date.now()),inM=t=>{const d=new Date(t);return d.getFullYear()===y&&d.getMonth()===mo};
+ const n=W.filter(w=>inM(w.start)).length,first=W.reduce((a,w)=>Math.min(a,w.start),Date.now()),canPrev=f.getTime()>new Date(new Date(first).getFullYear(),new Date(first).getMonth(),1).getTime();
+ const lbl=f.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});let cells='LMMJVSD'.split('').map(l=>`<span>${l}</span>`).join('')+'<span></span>';
+ for(let w=0;w<Math.ceil((off+nd)/7);w++){let c=0;for(let k=0;k<7;k++){const d=new Date(y,mo,1-off+w*7+k),key=ymd(d),num=byDay[key],out=d.getMonth()!==mo;
+   if(num)c+=W.filter(x=>ymd(x.start)===key).length;cells+=`<span class="${num?'d':''} ${key===today?'t':''} ${out?'o':''}"><i>${num?esc(num):''}</i>${d.getDate()}</span>`}
+  cells+=`<b class="wn ${c?'':'z'}" title="Séances cette semaine">${c}</b>`}
+ return`<section class="card"><div class="cal-h"><button class="cal-nav" data-act="calm" data-d="-1" ${canPrev?'':'disabled'} aria-label="Mois précédent">${I.back}</button><div><b>${esc(lbl[0].toUpperCase()+lbl.slice(1))}</b><small>${n} séance${n>1?'s':''}</small></div><button class="cal-nav" data-act="calm" data-d="1" ${ui.calM<0?'':'disabled'} aria-label="Mois suivant">${I.chev}</button></div><div class="cal">${cells}</div></section>`}
+
 /* ---------- Vues ---------- */
 const V={};
 V.home=()=>{const n=suggest(),mon=midnight(Date.now())-((new Date().getDay()+6)%7)*864e5;
- const byDay={};W.slice().sort((a,b)=>a.start-b.start).forEach(w=>{const i=P.sessions.findIndex(s=>s.id===w.sid);byDay[ymd(w.start)]=i<0?'✓':String(i+1)});
+ const byDay=dayMap();
  const days='LMMJVSD'.split('').map((l,i)=>{const t=mon+i*864e5+3600e3,k=ymd(t);return{l,num:byDay[k],today:k===ymd(Date.now())}});
  const cnt=W.filter(w=>w.start>=mon).length;
  return`<div class="tbar"><button class="icon" data-act="theme" aria-label="${isDark()?'Passer en mode jour':'Passer en mode nuit'}">${isDark()?I.sun:I.moon}</button><button class="icon" data-act="timers" aria-label="Minuteur">${I.timer}</button><button class="icon" data-act="dsettings" aria-label="Réglages">${I.gear}</button><button class="pill" data-act="go" data-v="edit">${I.edit}Éditer</button></div><header class="top" style="padding-top:6px"><div><p class="sub">${esc(longDate(Date.now()))}</p><h1>Tes séances</h1></div></header>
@@ -601,29 +628,31 @@ V.home=()=>{const n=suggest(),mon=midnight(Date.now())-((new Date().getDay()+6)%
  <section class="card week"><div class="wk-h"><b>Cette semaine</b><small>${cnt} séance${cnt>1?'s':''}</small></div><div class="wk">${days.map(d=>`<span class="${d.num?'d':''} ${d.today?'t':''}"><i>${d.num?esc(d.num):''}</i>${d.l}</span>`).join('')}</div></section>
  <p class="sync" id="sync">${SYNC[syncState]}</p>`};
 
-const exCard=it=>`<article class="ex ${it.status||''}" role="button" tabindex="0" data-act="ex" data-u="${esc(it.uid)}"><div class="grow"><h3>${dot(it.color)}${esc(it.name)}</h3><p class="tgt">${esc(tgt(it))}</p>${metaHTML(it)?`<p class="meta">${metaHTML(it)}</p>`:''}${it.note?`<p class="note">${esc(it.note.replace(/\s*\n+\s*/g,' · '))}</p>`:''}<div class="dots">${it.done.map(x=>`<i class="${x!=null?'on':''}"></i>`).join('')}</div></div><button class="chk" data-act="quick" data-u="${esc(it.uid)}" aria-label="Valider ${esc(it.name)}">${it.status==='ko'?I.x:I.check}</button></article>`;
+const exCard=it=>`<article class="ex ${it.status||''}" role="button" tabindex="0" data-act="ex" data-u="${esc(it.uid)}"><div class="grow"><h3>${dot(it.color)}${esc(it.name)}</h3><p class="tgt">${esc(tgt(it))}</p>${metaHTML(it)?`<p class="meta">${metaHTML(it)}</p>`:''}${it.note?`<p class="note">${esc(it.note.replace(/\s*\n+\s*/g,' · '))}</p>`:''}<div class="dots">${it.done.map(x=>`<i class="${x!=null?'on':''}"></i>`).join('')}</div></div><button class="chk" data-act="quick" data-u="${esc(it.uid)}" aria-label="Valider ${esc(it.name)}">${it.status==='ko'?I.x:it.status==='skip'?I.minus:I.check}</button></article>`;
 V.workout=()=>{if(!C)return V.home();const n=C.items.length,v=C.items.filter(x=>x.status).length;
  return`<header class="top"><button class="icon" data-act="go" data-v="home" aria-label="Retour à l’accueil">${I.back}</button><div class="grow center"><h1 class="h2">${esc(C.sname)}</h1><p class="sub" id="elapsed">${clockLong(Date.now()-C.start)}</p></div><button class="icon" data-act="timers" aria-label="Minuteur">${I.timer}</button><button class="icon" data-act="abort" aria-label="Abandonner la séance">${I.x}</button></header>
  <div class="prog"><div class="bar"><i style="width:${n?v/n*100:0}%"></i></div><small>${v} / ${n} validés</small></div>
  <div class="stack">${grouped(C.items,C.circuits,exCard)}</div>
+ <button class="add solo" data-act="addcur">${I.plus}Ajouter un exercice</button>
  <div class="foot"><button class="btn primary big" data-act="finish">Terminer la séance</button></div>`};
 
 V.progress=()=>{const now=new Date(),month=W.filter(w=>{const d=new Date(w.start);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()}).length;
- const its=W.slice(-10).flatMap(w=>w.items),pct=its.length?Math.round(its.filter(i=>i.status==='ok').length/its.length*100)+' %':'—';
+ const its=counted(W.slice(-10).flatMap(w=>w.items)),pct=its.length?Math.round(its.filter(i=>i.status==='ok').length/its.length*100)+' %':'—';
  const last={};W.forEach(w=>w.items.forEach(it=>{if(it.done.some(x=>x!=null))last[it.ex]={t:w.start,it}}));
  const exs=Object.keys(last).sort((a,b)=>last[b].t-last[a].t);
  return`<header class="top"><div><p class="sub">Sur le long terme</p><h1>Progrès</h1></div></header>
  <div class="tiles"><div class="tile"><b>${W.length}</b><small>séances au total</small></div><div class="tile"><b>${month}</b><small>ce mois-ci</small></div><div class="tile"><b>${pct}</b><small>objectifs atteints (10 dern.)</small></div></div>
+ <h2 class="sec">Assiduité</h2>${calHTML()}
  <h2 class="sec">Exercices</h2>${exs.length?exs.map(id=>{const s=series(id).slice(-12),mx=Math.max(...s.map(p=>p.total)),mn=Math.min(...s.map(p=>p.total)),r=mx-mn||1;
   const pts=s.map((p,i)=>`${s.length===1?40:i*80/(s.length-1)},${24-(p.total-mn)/r*20}`).join(' ');
   return`<button class="lrow" data-act="exo" data-id="${esc(id)}"><span class="grow"><b>${dot(lib(id)?.color)}${esc(lib(id)?.name||last[id].it.name)}</b><small>Dernière : ${esc(valsText(last[id].it))}</small></span><svg class="spark" viewBox="0 0 80 28" preserveAspectRatio="none"><polyline points="${s.length===1?'0,14 80,14':pts}"/></svg>${I.chev}</button>`}).join(''):'<p class="empty">Termine une première séance pour voir tes courbes ici.</p>'}
- <h2 class="sec">Historique</h2>${W.length?W.slice().reverse().slice(0,60).map(w=>{const d=new Date(w.start),ok=w.items.filter(i=>i.status==='ok').length;return`<button class="lrow" data-act="hist" data-id="${esc(w.id)}"><span class="dchip"><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString('fr-FR',{month:'short'}))}</small></span><span class="grow"><b>${esc(w.sname)}</b><small>${esc(fmtDur(w.end-w.start))} · ${ok}/${w.items.length} objectifs</small></span>${I.chev}</button>`}).join(''):'<p class="empty">Aucune séance enregistrée pour l’instant.</p>'}`};
+ <h2 class="sec">Historique</h2>${W.length?W.slice().reverse().slice(0,60).map(w=>{const d=new Date(w.start),ok=w.items.filter(i=>i.status==='ok').length,nb=counted(w.items).length;return`<button class="lrow" data-act="hist" data-id="${esc(w.id)}"><span class="dchip"><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString('fr-FR',{month:'short'}))}</small></span><span class="grow"><b>${esc(w.sname)}</b><small>${esc(fmtDur(w.end-w.start))} · ${ok}/${nb} objectifs</small></span>${I.chev}</button>`}).join(''):'<p class="empty">Aucune séance enregistrée pour l’instant.</p>'}`};
 
 V.exo=()=>{const s=series(ui.exId);if(!s.length)return V.progress();const L=s[s.length-1],F=s[0],h=L.it.type==='hold',u=h?' s':' reps',d=L.total-F.total;
  return`<header class="top"><button class="icon" data-act="go" data-v="progress" aria-label="Retour">${I.back}</button><h1 class="h2 grow center">${esc(lib(ui.exId)?.name||L.it.name)}</h1><span class="icon"></span></header>
  <div class="card hero"><small>Volume de la dernière séance</small><b class="big">${L.total}<span>${u}</span></b><small>${s.length>1?esc((d>=0?'+':'')+d+u+' depuis le '+shortDate(F.t)):'Première mesure, le '+esc(shortDate(L.t))}</small></div>
  <div class="card" style="margin-top:12px"><div class="fig" id="chart"></div><small class="capt">${h?'Secondes tenues':'Répétitions'} par séance</small></div>
- <h2 class="sec">Détail</h2><div class="card"><table><thead><tr><th>Date</th><th>Séries</th><th>Charge</th><th></th></tr></thead><tbody>${s.slice().reverse().map(p=>`<tr><td>${esc(shortDate(p.t))}</td><td>${esc(valsText(p.it))}</td><td>${p.it.load>0?esc(fmtNum(p.it.load))+' kg':p.it.band?bandHTML(p.it.band):'—'}</td><td class="${p.it.status==='ok'?'okc':p.it.status==='ko'?'koc':''}">${p.it.status==='ok'?'✓':p.it.status==='ko'?'✕':''}</td></tr>`).join('')}</tbody></table></div>`};
+ <h2 class="sec">Détail</h2><div class="card"><table><thead><tr><th>Date</th><th>Séries</th><th>Charge</th><th></th></tr></thead><tbody>${s.slice().reverse().map(p=>`<tr><td>${esc(shortDate(p.t))}</td><td>${esc(valsText(p.it))}</td><td>${p.it.load>0?esc(fmtNum(p.it.load))+' kg':p.it.band?bandHTML(p.it.band):'—'}</td><td class="${p.it.status==='ok'?'okc':p.it.status==='ko'?'koc':''}">${p.it.status==='ok'?'✓':p.it.status==='ko'?'✕':p.it.status==='skip'?'−':''}</td></tr>`).join('')}</tbody></table></div>`};
 
 const ebHTML=it=>`<article class="eb" data-u="${esc(it.uid)}"><button class="grip" aria-label="Déplacer ${esc(exName(it.ex))}">${I.grip}</button><button class="ebody" data-act="eitem" data-u="${esc(it.uid)}"><b>${dot(exColor(it.ex))}${esc(exName(it.ex))}</b><small>${esc(tgt(asW(it)))}${metaHTML(it)?' · '+metaHTML(it):''}</small></button></article>`;
 V.edit=()=>{const s=curS();
@@ -635,7 +664,7 @@ V.edit=()=>{const s=curS();
  <div class="adds"><button class="add" data-act="addex">${I.plus}Exercice</button><button class="add" data-act="addcirc">${I.plus}Circuit</button></div>`};
 
 const backup=()=>({app:'calisthenie',version:2,program:P,workouts:W});
-const settingsHTML=()=>`<div class="srow" style="margin:6px 0 8px"><span>Échauffement (min)</span><div class="step"><button data-act="warm" data-d="-5" aria-label="Moins">−</button><b>${+P.settings.warm||0}</b><button data-act="warm" data-d="5" aria-label="Plus">+</button></div></div><label class="tog" style="margin:6px 0 16px"><input type="checkbox" data-set="lockSound" ${P.settings.lockSound?'checked':''}><span></span>Sonner écran verrouillé</label>${desk?`<div class="two"><button class="btn soft" data-act="exportfile">Exporter un fichier</button><button class="btn soft" data-act="importfile">Importer un fichier</button></div>`:`<div class="two"><button class="btn soft" data-act="export">Copier mes données</button><button class="btn soft" data-act="import">Importer</button></div>`}${acct?`<p class="sub" style="margin:18px 2px 0">Connecté : ${esc(acct)}</p><button class="btn ghost" style="margin-top:4px" data-act="logout">Se déconnecter</button>`:''}`;
+const settingsHTML=()=>`<div class="srow" style="margin:6px 0 8px"><span>Échauffement (min)</span><div class="step"><button data-act="warm" data-d="-5" aria-label="Moins">−</button><b>${+P.settings.warm||0}</b><button data-act="warm" data-d="5" aria-label="Plus">+</button></div></div>${desk?'':`<div class="sndbox" style="margin:14px 0 6px">${soundHTML()}</div>`}${desk?`<div class="two"><button class="btn soft" data-act="exportfile">Exporter un fichier</button><button class="btn soft" data-act="importfile">Importer un fichier</button></div>`:`<div class="two"><button class="btn soft" data-act="export">Copier mes données</button><button class="btn soft" data-act="import">Importer</button></div>`}${acct?`<p class="sub" style="margin:18px 2px 0">Connecté : ${esc(acct)}</p><button class="btn ghost" style="margin-top:4px" data-act="logout">Se déconnecter</button>`:''}`;
 /* ---------- Feuilles ---------- */
 const head=t=>`<div class="sh-h"><h2 id="shTitle">${esc(t)}</h2><button class="icon" data-act="close" aria-label="Fermer">${I.x}</button></div>`;
 const SH={};
@@ -644,18 +673,19 @@ SH.open=i=>()=>{const s=P.sessions[i];if(!s)return'';const same=C&&C.sid===s.id;
  return head(s.name)+`<p class="sub">${flat(s).length} exercices · ~${fmtMin(estMin(s))}</p><ol class="mini">${s.items.map(e=>e.circuit?(e.name?`<li class="ch" style="--cc:${col6(e.color,'#00afb9')}">${esc(e.name)}</li>`:'')+e.items.map(x=>li(x,e.color)).join(''):li(e)).join('')}</ol>
  ${C&&!same?`<p class="warn">« ${esc(C.sname)} » est en cours. Démarrer celle-ci l’abandonnera.</p>`:''}<button class="btn primary big" data-act="${same?'go':'start'}" data-v="workout" data-i="${i}">${same?'Reprendre la séance':'Démarrer la séance'}</button>`};
 SH.ex=u=>()=>{const it=citem(u);if(!it)return'';const tg=target(it),h=it.type==='hold',hh=it.type!=='reps',un=h?' s':'';
- return head(it.name)+`<p class="tgt lg">${esc(tgt(it))}</p>${metaHTML(it)?`<p class="meta">${metaHTML(it)}</p>`:''}${it.note?`<p class="nlab">Remarques</p><p class="notebox">${esc(it.note)}</p>`:''}${it.exec?`<p class="nlab">Exécution</p><p class="notebox">${esc(it.exec)}</p>`:''}
+ const ed=ui.noteEdit===u;
+ return head(it.name)+`<p class="tgt lg">${esc(tgt(it))}</p>${metaHTML(it)?`<p class="meta">${metaHTML(it)}</p>`:''}${ed?`<label class="field" style="margin-top:12px"><span>Remarques</span><textarea class="notes short" data-f="cnote" data-u="${esc(u)}" maxlength="400">${esc(it.note||'')}</textarea></label><label class="field"><span>Exécution</span><textarea class="notes" data-f="cexec" data-u="${esc(u)}" maxlength="600">${esc(it.exec||'')}</textarea></label><button class="btn soft" data-act="notedit" data-u="${esc(u)}">OK</button>`:`${it.note?`<p class="nlab">Remarques</p><p class="notebox">${esc(it.note)}</p>`:''}${it.exec?`<p class="nlab">Exécution</p><p class="notebox">${esc(it.exec)}</p>`:''}<button class="nedit" data-act="notedit" data-u="${esc(u)}">${I.edit}${it.note||it.exec?'Modifier les remarques':'Ajouter des remarques'}</button>`}
  <div class="sets">${it.done.map((v,i)=>`<div class="set ${v!=null?'on':''}"><span class="lbl">Série ${i+1}</span><div class="step"><button data-act="sv" data-u="${esc(u)}" data-i="${i}" data-d="-1" aria-label="Moins">−</button><b>${esc(v??tg)}${un}</b><button data-act="sv" data-u="${esc(u)}" data-i="${i}" data-d="1" aria-label="Plus">+</button></div>${h?`<button class="play" data-act="hold" data-u="${esc(u)}" data-i="${i}" aria-label="Lancer le maintien de la série ${i+1}">${I.play}</button>`:''}<button class="tick" data-act="tick" data-u="${esc(u)}" data-i="${i}" aria-label="Série ${i+1} faite">${I.check}</button></div>`).join('')}</div>
  <div class="tbtns">${it.rest?`<button class="tbtn rest" data-act="rest" data-u="${esc(u)}">${I.timer}Repos ${clock(it.rest)}</button>`:''}${hh?`<button class="tbtn hold" data-act="holdfree" data-u="${esc(u)}">${I.timer}Maintien ${clock(it.hold)}</button>`:''}</div>
  <label class="tog"><input type="checkbox" data-set="autoRest" ${P.settings.autoRest?'checked':''}><span></span>Repos automatique après chaque série</label>
- <div class="seg"><button class="${it.status==='ok'?'on ok':''}" data-act="status" data-u="${esc(u)}" data-v="ok">Objectif atteint</button><button class="${it.status==='ko'?'on ko':''}" data-act="status" data-u="${esc(u)}" data-v="ko">Non atteint</button></div>`};
+ <div class="seg"><button class="${it.status==='ok'?'on ok':''}" data-act="status" data-u="${esc(u)}" data-v="ok">Objectif atteint</button><button class="${it.status==='ko'?'on ko':''}" data-act="status" data-u="${esc(u)}" data-v="ko">Non atteint</button><button class="${it.status==='skip'?'on':''}" data-act="status" data-u="${esc(u)}" data-v="skip">Passé</button></div>`};
 SH.finish=()=>{if(!C)return'';const pend_=C.items.filter(x=>!x.status),ok=C.items.filter(x=>x.status==='ok').length;
- return head('Terminer la séance ?')+`<p class="sub">${esc(fmtDur(Date.now()-C.start))} · ${ok}/${C.items.length} objectifs atteints pour l’instant</p>
+ return head('Terminer la séance ?')+`<p class="sub">${esc(fmtDur(Date.now()-C.start))} · ${ok}/${counted(C.items).length} objectifs atteints pour l’instant</p>
  ${pend_.length?`<p style="margin:16px 2px 8px;font-weight:700">${pend_.length} exercice${pend_.length>1?'s':''} sans statut</p><ol class="mini" style="margin-top:0">${pend_.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(tgt(x))}</span></li>`).join('')}</ol>
  <div class="seg"><button class="${ui.finChoice==='ok'?'on ok':''}" data-act="fin" data-v="ok">Tous atteints</button><button class="${ui.finChoice==='ko'?'on ko':''}" data-act="fin" data-v="ko">Non atteints</button></div>`:'<div style="height:14px"></div>'}
  <button class="btn primary big" data-act="save">Enregistrer la séance</button>`};
 SH.abort=()=>head('Abandonner la séance ?')+`<p class="sub" style="margin-bottom:18px">Rien ne sera enregistré dans ton historique.</p><button class="btn primary big" style="background:var(--coral)" data-act="abortyes">Abandonner</button><button class="btn ghost" data-act="close">Continuer la séance</button>`;
-SH.timers=()=>head('Minuteur')+`<div class="presets">${[15,30,60,120,180,300].map(s=>`<button class="pre" data-act="free" data-s="${s}"><b>${s<60?s:s/60}</b><small>${s<60?'secondes':'min'}</small></button>`).join('')}</div>`;
+SH.timers=()=>head('Minuteur')+`<div class="presets">${[15,30,60,120,180,300].map(s=>`<button class="pre" data-act="free" data-s="${s}"><b>${s<60?s:s/60}</b><small>${s<60?'secondes':'min'}</small></button>`).join('')}</div><div class="sndbox">${soundHTML()}</div>`;
 const stepRow=(label,k,it,hint)=>`<div class="srow"><span>${label}${hint?`<small>${hint}</small>`:''}</span><div class="step"><button data-act="estep" data-u="${esc(it.uid)}" data-k="${k}" data-d="-1" aria-label="Moins">−</button><input data-f="k" data-k="${k}" data-u="${esc(it.uid)}" inputmode="decimal" aria-label="${label}" value="${esc(fmtNum(+it[k]||0))}"><button data-act="estep" data-u="${esc(it.uid)}" data-k="${k}" data-d="1" aria-label="Plus">+</button></div></div>`;
 SH.eitem=u=>()=>{const it=pitem(u);if(!it)return'';const ex=lib(it.ex)||{id:it.ex,name:'Exercice',type:'reps',color:''},t=ex.type;
  return head(ex.name)+`<label class="field"><span>Nom de l’exercice</span><input data-f="exname" data-id="${esc(ex.id)}" value="${esc(ex.name)}" maxlength="40"></label>
@@ -676,9 +706,9 @@ function addList(q){const n=norm(q),m=P.library.filter(e=>!n||norm(e.name).inclu
   `<div class="lrow conf"><span class="grow"><b>Supprimer « ${esc(e.name)} » de l’appli ?</b><small>${usedIn(e.id)?'Il sera retiré de'+esc(usedIn(e.id).replace(' ·',''))+'. ':''}Ton historique est conservé.</small></span><button class="mb" data-act="libno">Annuler</button><button class="mb del" data-act="libyes" data-id="${esc(e.id)}">Supprimer</button></div>`:
   `<div class="lrow libr"><button class="lbody" data-act="addlib" data-id="${esc(e.id)}"><b>${dot(e.color)}${esc(e.name)}</b><small>${TYPES.find(x=>x.v===e.type)?.l||'Reps'}${usedIn(e.id)}</small></button><button class="trash" data-act="libdel" data-id="${esc(e.id)}" aria-label="Supprimer ${esc(e.name)} définitivement">${I.trash}</button></div>`).join('')||(t?'':'<p class="empty">Tape un nom pour créer un exercice.</p>')}
 const reAdd=()=>{const q=$('#sheet .search');const l=$('#addlist');if(l)l.innerHTML=addList(q?q.value:'')};
-SH.add=()=>head(ui.addTo&&pgroup(ui.addTo)?'Ajouter au circuit':'Ajouter un exercice')+`<input class="search" data-f="q" placeholder="Rechercher ou créer un exercice" autocomplete="off" aria-label="Rechercher"><div id="addlist">${addList('')}</div>`;
+SH.add=()=>head(ui.addCur?'Ajouter à la séance':ui.addTo&&pgroup(ui.addTo)?'Ajouter au circuit':'Ajouter un exercice')+`<input class="search" data-f="q" placeholder="Rechercher ou créer un exercice" autocomplete="off" aria-label="Rechercher"><div id="addlist">${addList('')}</div>`;
 SH.hist=id=>()=>{const w=W.find(x=>x.id===id);if(!w)return'';
- return head(w.sname)+`<p class="sub">${esc(longDate(w.start))} · ${esc(fmtDur(w.end-w.start))}</p><div class="hl">${w.items.map(it=>`<div class="hrow ${it.status||''}"><span class="st">${it.status==='ok'?I.check:it.status==='ko'?I.x:''}</span><span class="grow"><b>${esc(it.name)}</b><small>${esc(valsText(it))} · objectif ${esc(tgt(it))}${it.band?' · '+bandHTML(it.band):''}</small></span></div>`).join('')}</div>
+ return head(w.sname)+`<p class="sub">${esc(longDate(w.start))} · ${esc(fmtDur(w.end-w.start))}</p><div class="hl">${w.items.map(it=>`<div class="hrow ${it.status||''}"><span class="st">${it.status==='ok'?I.check:it.status==='ko'?I.x:it.status==='skip'?I.minus:''}</span><span class="grow"><b>${esc(it.name)}</b><small>${it.status==='skip'?'Passé · ':''}${esc(valsText(it))} · objectif ${esc(tgt(it))}${it.band?' · '+bandHTML(it.band):''}</small></span></div>`).join('')}</div>
  <button class="btn ghost danger" data-act="delw" data-id="${esc(id)}">${ui.confirmDel===id?'Confirmer la suppression':'Supprimer cette séance'}</button>`};
 SH.text=(title,txt)=>()=>head(title)+`<p class="sub" style="margin-bottom:10px">Sélectionne le texte et copie-le.</p><textarea readonly>${esc(txt)}</textarea>`;
 SH.imp=()=>head('Importer une sauvegarde')+`<p class="sub" style="margin-bottom:10px">Ton programme sera remplacé, l’historique fusionné.</p><textarea id="imp" aria-label="Sauvegarde"></textarea><p class="sub danger" id="imperr" style="margin:8px 2px"></p><button class="btn primary" data-act="doimport">Importer</button>`;
@@ -754,7 +784,7 @@ document.addEventListener('pointerup',()=>{if(!dd)return;if(dd.on){ddEnd();suppr
 
 /* ---------- Son, écran ---------- */
 let ac=null,wl=null;
-function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type=P.settings.lockSound?'auto':'ambient'}catch(e){}if(P.settings.sound==='vibre')return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type=P.settings.lockSound?'auto':duckOn()?'transient':'ambient'}catch(e){}if(P.settings.sound==='vibre')return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
 /* Sons : chaque son est une liste de notes, jouée en direct (aperçu) ou « imprimée » dans une piste audio */
 const nt=(f,d,at,type,amp)=>({f,d,at:at||0,type:type||'sine',amp:amp||.35});
 const SND={
@@ -764,8 +794,28 @@ const SND={
  agressif:{l:'Agressif',tick:()=>[nt(440,.08,0,'sawtooth',.25)],end:k=>{const o=[];for(let i=0;i<(k==='prep'?1:7);i++)o.push(nt(i%2?622:880,.15,i*.17,'sawtooth',.28),nt(i%2?311:440,.15,i*.17,'square',.14));return o}}
 };
 const snd=()=>SND[P.settings.sound]||SND.doux;
+/* Volume : chaque son est poussé au plus fort possible sans saturer (pic à 92 %, 70 % pour les bips 3-2-1) */
+const normC={};
+function loud(list,tgt){const k=JSON.stringify(list);if(!(k in normC)){const end=Math.max(0,...list.map(n=>n.at+n.d)),b=new Float32Array(Math.ceil((end+.05)*SR2));printNotes(list,b,0,1,SR2);let pk=0;for(let i=0;i<b.length;i++)pk=Math.max(pk,Math.abs(b[i]));normC[k]=pk?1/pk:1}
+ return list.map(n=>Object.assign({},n,{amp:n.amp*normC[k]*tgt}))}
+const sEnd=k=>loud(snd().end(k),.92),sTick=()=>loud(snd().tick(),.7);
+/* Musique baissée pendant les bips : sur Chrome Android, un son de moins de 5 s joué par un
+   élément <audio> demande au téléphone de baisser la musique (« ducking ») le temps du son,
+   alors que Web Audio se mélange sans la baisser. Les bips 3-2-1 et le son de fin forment
+   un seul petit fichier, pour que la musique ne remonte pas entre deux bips. */
+const SR2=24000;let clipAu=null,clipURL=null;
+const duckOn=()=>!desk&&!!P.settings.duck&&!P.settings.lockSound&&P.settings.sound!=='vibre';
+function wav16(buf,sr){const n=buf.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++){const x=buf[i]>1?1:buf[i]<-1?-1:buf[i];v.setInt16(44+i*2,Math.round(x*32767),true)}return new Blob([b],{type:'audio/wav'})}
+function stopClip(){if(clipAu){try{clipAu.pause()}catch(e){}}if(clipURL){URL.revokeObjectURL(clipURL);clipURL=null}if(T)T.clip=false}
+function playClip(list,vol){if(!(vol>0)||!list.length)return true;const end=Math.max(...list.map(n=>n.at+n.d));if(end>4.6)return false;
+ const b=new Float32Array(Math.ceil((end+.08)*SR2));printNotes(list,b,0,vol,SR2);stopClip();
+ try{if(!clipAu){clipAu=new Audio();clipAu.setAttribute('playsinline','')}clipURL=URL.createObjectURL(wav16(b,SR2));clipAu.src=clipURL;const p=clipAu.play();if(p&&p.catch)p.catch(()=>{});return true}catch(e){return false}}
+/* Compte à rebours : bips restants + son de fin, calés sur le temps qui reste (r secondes) */
+function countClip(r){const L=[];for(let k=Math.ceil(r);k>=1;k--)sTick().forEach(n=>L.push(Object.assign({},n,{at:n.at+Math.max(0,r-k)})));sEnd(T.kind).forEach(n=>L.push(Object.assign({},n,{at:n.at+r})));return playClip(L,+P.settings.vol)}
 let susT=null;
-function playNotes(list){const v=+P.settings.vol;if(!ac||!(v>0)||!list.length)return;const go=()=>{playNow(list,v);const endAt=Math.max(...list.map(n=>n.at+n.d));clearTimeout(susT);susT=setTimeout(()=>{try{ac.suspend()}catch(e){}},(endAt+.4)*1000)};
+function playNotes(list){const v=+P.settings.vol;if(!(v>0)||!list.length)return;if(duckOn()&&playClip(list,v))return;if(!ac)return;const go=()=>{playNow(list,v);const endAt=Math.max(...list.map(n=>n.at+n.d));clearTimeout(susT);susT=setTimeout(()=>{try{ac.suspend()}catch(e){}},(endAt+.4)*1000)};
  if(ac.state!=='running'){try{ac.resume().then(go,()=>{})}catch(e){}}else go()}
 function playNow(list,v){list.forEach(n=>{try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+n.at,pk=Math.max(.0002,n.amp*v);o.type=n.type;o.frequency.value=n.f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+n.d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+n.d+.05)}catch(e){}})}
 function buzz(){const k=P.settings.sound;try{navigator.vibrate&&navigator.vibrate(k==='agressif'||k==='vibre'?[400,120,400,120,400]:[200,100,200])}catch(e){}}
@@ -774,12 +824,12 @@ function tickBuzz(){if(P.settings.sound==='vibre')try{navigator.vibrate&&navigat
 /* Piste audio du timer : silence + bips aux bons moments. Un fichier audio qui joue continue
    quand l'écran se verrouille, contrairement au JavaScript qui est mis en pause. */
 const SR=12000;let au=null,auURL=null,auOK=true;
-function printNotes(list,buf,off,vol){list.forEach(n=>{const pk=Math.max(.0002,n.amp*vol),st=Math.floor((off+n.at)*SR),len=Math.floor(n.d*SR),k=Math.log(.0001/pk),dd=Math.max(.02,n.d-.012);
- for(let i=0;i<len;i++){const j=st+i;if(j<0||j>=buf.length)continue;const t=i/SR,env=t<.012?pk*t/.012:pk*Math.exp(k*(t-.012)/dd),ph=(n.f*t)%1;
+function printNotes(list,buf,off,vol,sr){sr=sr||SR;list.forEach(n=>{const pk=Math.max(.0002,n.amp*vol),st=Math.floor((off+n.at)*sr),len=Math.floor(n.d*sr),k=Math.log(.0001/pk),dd=Math.max(.02,n.d-.012);
+ for(let i=0;i<len;i++){const j=st+i;if(j<0||j>=buf.length)continue;const t=i/sr,env=t<.012?pk*t/.012:pk*Math.exp(k*(t-.012)/dd),ph=(n.f*t)%1;
   const w=n.type==='square'?(ph<.5?1:-1):n.type==='triangle'?4*Math.abs(ph-.5)-1:n.type==='sawtooth'?2*ph-1:Math.sin(6.283185307*ph);buf[j]+=w*env}})}
 function buildTrack(){const vol=+P.settings.vol||0,segs=[{kind:T.kind,len:Math.max(0,remT())}].concat(T.queue.map(q=>({kind:q.kind,len:q.sec})));
  const total=segs.reduce((a,s)=>a+s.len,0),buf=new Float32Array(Math.ceil((total+3)*SR));let acc=0;
- if(vol>0)segs.forEach(s=>{acc+=s.len;for(let k=1;k<=3;k++)if(s.len>k+.3)printNotes(snd().tick(),buf,acc-k,vol);printNotes(snd().end(s.kind),buf,acc,vol)});
+ if(vol>0)segs.forEach(s=>{acc+=s.len;for(let k=1;k<=3;k++)if(s.len>k+.3)printNotes(sTick(),buf,acc-k,vol);printNotes(sEnd(s.kind),buf,acc,vol)});
  const n=buf.length,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
  const u8=new Uint8Array(b,44);for(let i=0;i<n;i++){const x=buf[i]>1?1:buf[i]<-1?-1:buf[i];u8[i]=Math.round(128+x*127)}
@@ -795,22 +845,24 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ---------- Timer : une suite de segments (préparation → maintien → repos) ---------- */
 let T=null;const KN={rest:'Repos',hold:'Maintien',prep:'Prépare-toi',free:'Minuteur'};
 const seg=(kind,sec,label,then)=>({kind,sec,label,then});
-function startTimer(kind,sec,label,then,queue){unlockAudio();ui.tset=false;T={kind,label,total:sec,end:Date.now()+sec*1000,paused:null,min:false,then,lb:null,queue:queue||[]};drawTimer();syncAudio()}
+function startTimer(kind,sec,label,then,queue){unlockAudio();stopClip();ui.tset=false;T={kind,label,total:sec,end:Date.now()+sec*1000,paused:null,min:false,then,lb:null,queue:queue||[]};drawTimer();syncAudio()}
 const remT=()=>T.paused!=null?T.paused:(T.end-Date.now())/1000;
 function drawTimer(){const el=$('#timer'),p=$('#tpill');if(!T){el.classList.remove('show');el.innerHTML='';p.hidden=true;return}
  el.dataset.kind=T.kind;p.dataset.kind=T.kind;el.classList.toggle('show',!T.min);p.hidden=!T.min;
- el.innerHTML=`<button class="tgear" data-act="t-set" aria-label="Réglages du son">${I.gear}</button><div class="tm"><p class="tm-k">${KN[T.kind]}</p><p class="tm-l">${esc(T.label)}</p><div class="ring"><svg viewBox="0 0 240 240"><circle class="trk" cx="120" cy="120" r="106"/><circle id="arc" class="arc" cx="120" cy="120" r="106" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" transform="rotate(-90 120 120)"/></svg><b id="tmnum"></b></div>
+ el.innerHTML=`<button class="tmin" data-act="t-min" aria-label="Réduire le minuteur">${I.shrink}</button><button class="tgear" data-act="t-set" aria-label="Réglages du son">${I.gear}</button><div class="tm"><p class="tm-k">${KN[T.kind]}</p><p class="tm-l">${esc(T.label)}</p><div class="ring"><svg viewBox="0 0 240 240"><circle class="trk" cx="120" cy="120" r="106"/><circle id="arc" class="arc" cx="120" cy="120" r="106" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" transform="rotate(-90 120 120)"/></svg><b id="tmnum"></b></div>
  <div class="tm-c"><button class="rnd" data-act="t-add" data-d="-15" aria-label="Moins 15 secondes">−15</button><button class="rnd main" data-act="t-pause" aria-label="${T.paused!=null?'Reprendre':'Pause'}">${T.paused!=null?I.play:I.pause}</button><button class="rnd" data-act="t-add" data-d="15" aria-label="Plus 15 secondes">+15</button></div>
- <div class="tm-b"><button class="btn soft" data-act="t-min">Réduire</button><button class="btn soft" data-act="t-skip">${T.kind==='rest'||T.kind==='free'?'Passer':'Terminer'}</button></div>${T.queue.length?`<p class="tm-l" style="margin-top:14px;font-size:13px">Ensuite : ${T.queue.map(q=>KN[q.kind].toLowerCase()+' '+clock(q.sec)).join(', ')}</p>`:''}</div>
- ${ui.tset?`<div class="tset"><b>Son de fin</b><div class="seg">${['doux','punchy','agressif','vibre'].map(k=>`<button class="${P.settings.sound===k?'on':''}" data-act="snd" data-v="${k}">${SND[k].l}</button>`).join('')}</div><div class="vol">${I.vol}<input type="range" min="0" max="100" step="5" data-set="vol" value="${Math.round((+P.settings.vol||0)*100)}" aria-label="Volume"></div><label class="tog" style="margin:0 2px 14px"><input type="checkbox" data-set="lockSound" ${P.settings.lockSound?'checked':''}><span></span>Sonner écran verrouillé</label><button class="btn primary" data-act="t-set">OK</button></div>`:''}`;tickTimer()}
+ <div class="tm-b"><button class="btn soft" data-act="t-skip">${T.kind==='rest'||T.kind==='free'?'Passer':'Terminer'}</button></div>${T.queue.length?`<p class="tm-l" style="margin-top:14px;font-size:13px">Ensuite : ${T.queue.map(q=>KN[q.kind].toLowerCase()+' '+clock(q.sec)).join(', ')}</p>`:''}</div>
+ ${ui.tset?`<div class="tset">${soundHTML()}<button class="btn primary" data-act="t-set">OK</button></div>`:''}`;tickTimer()}
+/* Réglages du son, partagés par le timer, le minuteur libre et la roue crantée */
+const soundHTML=()=>{const st=P.settings,vib=st.sound==='vibre';return`<span class="snd-l">Son de fin</span><div class="seg">${['doux','punchy','agressif','vibre'].map(k=>`<button class="${st.sound===k?'on':''}" data-act="snd" data-v="${k}">${SND[k].l}</button>`).join('')}</div>${vib?'':`<div class="vol">${I.vol}<input type="range" min="0" max="100" step="5" data-set="vol" value="${Math.round((+st.vol||0)*100)}" aria-label="Volume"></div>`}<label class="tog" style="margin:0 2px 14px"><input type="checkbox" data-set="lockSound" ${st.lockSound?'checked':''}><span></span>Sonner écran verrouillé</label>${vib||st.lockSound?'':`<label class="tog" style="margin:0 2px 14px"><input type="checkbox" data-set="duck" ${st.duck?'checked':''}><span></span>Baisser la musique pendant les bips</label>`}`};
 /* Fin d'un segment ; quiet = pas de son (passé à la main, ou rattrapage après un écran verrouillé) */
-function endSeg(quiet,now){const f=T.then,k=T.kind;if(!quiet){if(!trackOn())playNotes(snd().end(k));buzz()}
- if(T.queue.length){const n=T.queue.shift(),base=now?Date.now():T.end;Object.assign(T,{kind:n.kind,label:n.label,total:n.sec,end:base+n.sec*1000,then:n.then,lb:null,paused:null})}else{T=null;ui.tset=false}
+function endSeg(quiet,now){const f=T.then,k=T.kind;if(!quiet){if(!trackOn()&&!T.clip)playNotes(sEnd(k));buzz()}
+ if(T.queue.length){const n=T.queue.shift(),base=now?Date.now():T.end;Object.assign(T,{kind:n.kind,label:n.label,total:n.sec,end:base+n.sec*1000,then:n.then,lb:null,paused:null,clip:false})}else{T=null;ui.tset=false}
  drawTimer();if(f)f()}
 function tickTimer(){let guard=0;while(T&&T.paused==null&&remT()<=0&&guard++<20)endSeg(remT()<-1.5);if(!T)return;const r=remT(),s=Math.ceil(r);
  const n=$('#tmnum');if(n)n.textContent=clock(s);const a=$('#arc');if(a)a.setAttribute('stroke-dashoffset',String(1-Math.max(0,r)/T.total));
  const p=$('#tpill');if(!p.hidden)p.innerHTML=I.timer+'<span>'+KN[T.kind]+' '+clock(s)+'</span>';
- if(T.paused==null&&s<=3&&s>=1&&T.lb!==s){T.lb=s;if(!trackOn())playNotes(snd().tick());tickBuzz()}}
+ if(T.paused==null&&s<=3&&s>=1&&T.lb!==s){T.lb=s;if(!trackOn()){if(duckOn()){if(!T.clip)T.clip=countClip(r)}else playNotes(sTick())}tickBuzz()}}
 (function frame(){if(T&&!T.min&&T.paused==null&&document.visibilityState==='visible'){const a=$('#arc');if(a)a.setAttribute('stroke-dashoffset',String(1-Math.max(0,remT())/T.total))}requestAnimationFrame(frame)})();
 setInterval(()=>{tickTimer();const e=$('#elapsed');if(e&&C)e.textContent=clockLong(Date.now()-C.start)},200);
 
@@ -845,7 +897,7 @@ const A={
  open:d=>openSheet(SH.open(+d.i)),
  start:d=>{const s=P.sessions[+d.i];if(!s)return;C=Object.assign({id:'w-'+Date.now().toString(36),sid:s.id,sname:s.name,start:Date.now(),end:null},snapSession(s));
   saveCur();keepAwake(true);go('workout')},
- ex:d=>openSheet(SH.ex(d.u),true),
+ ex:d=>{ui.noteEdit=null;openSheet(SH.ex(d.u),true)},
  quick:d=>{const it=citem(d.u);if(!it)return;if(it.status==='ok')it.status=null;else{fill(it);it.status='ok'}upd()},
  tick:d=>{const it=citem(d.u),i=+d.i;if(!it)return;if(it.done[i]!=null){it.done[i]=null;it.status=null;upd()}else{it.done[i]=target(it);autoStatus(it);upd();restAfter(it)}},
  sv:d=>{const it=citem(d.u),i=+d.i;if(!it)return;const st=it.type==='hold'?5:1;it.done[i]=Math.max(0,(it.done[i]??target(it))+(+d.d)*st);autoStatus(it);upd()},
@@ -858,17 +910,18 @@ const A={
  warm:d=>{P.settings.warm=Math.max(0,Math.min(60,(+P.settings.warm||0)+(+d.d)));saveProgram();render();refreshSheet()},
  undo:()=>{const f=ui.undo;ui.undo=null;$('#toast').classList.remove('show');if(f)f()},
  free:d=>{closeSheet();const s=+d.s;startTimer('free',s,s<60?s+' secondes':(s/60)+' minute'+(s>60?'s':''))},
- 't-pause':()=>{if(!T)return;unlockAudio();if(T.paused!=null){T.end=Date.now()+T.paused*1000;T.paused=null}else T.paused=remT();drawTimer();syncAudio()},
- 't-add':d=>{if(!T)return;const k=+d.d;if(T.paused!=null)T.paused=Math.max(1,T.paused+k);else T.end=Math.max(Date.now()+1000,T.end+k*1000);T.total=Math.max(T.total,remT());tickTimer();syncAudio()},
- 't-skip':()=>{if(!T)return;endSeg(true,true);if(T)syncAudio();else stopAudio()},'t-min':()=>{if(T){T.min=true;ui.tset=false;drawTimer()}},'t-max':()=>{if(T){T.min=false;drawTimer()}},
+ 't-pause':()=>{if(!T)return;unlockAudio();stopClip();if(T.paused!=null){T.end=Date.now()+T.paused*1000;T.paused=null}else T.paused=remT();drawTimer();syncAudio()},
+ 't-add':d=>{if(!T)return;stopClip();T.lb=null;const k=+d.d;if(T.paused!=null)T.paused=Math.max(1,T.paused+k);else T.end=Math.max(Date.now()+1000,T.end+k*1000);T.total=Math.max(T.total,remT());tickTimer();syncAudio()},
+ 't-skip':()=>{if(!T)return;stopClip();endSeg(true,true);if(T)syncAudio();else stopAudio()},'t-min':()=>{if(T){T.min=true;ui.tset=false;drawTimer()}},'t-max':()=>{if(T){T.min=false;drawTimer()}},
  't-set':()=>{ui.tset=!ui.tset;drawTimer()},
- snd:d=>{P.settings.sound=d.v;saveProgram();drawTimer();if(d.v==='vibre'){buzz();stopAudio()}else{unlockAudio();playNotes(snd().end('rest'));if(T)syncAudio()}},
+ snd:d=>{P.settings.sound=d.v;saveProgram();drawTimer();refreshSheet();if(d.v==='vibre'){buzz();stopAudio()}else{unlockAudio();playNotes(sEnd('rest'));if(T)syncAudio()}},
  abort:()=>openSheet(SH.abort),
- abortyes:()=>{if(C)endedCur.add(C.id);C=null;T=null;stopAudio();drawTimer();saveCur();keepAwake(false);go('home');toast('Séance abandonnée')},
+ abortyes:()=>{stopClip();if(C)endedCur.add(C.id);C=null;T=null;stopAudio();drawTimer();saveCur();keepAwake(false);go('home');toast('Séance abandonnée')},
  finish:()=>{ui.finChoice='ok';openSheet(SH.finish,true)},
  fin:d=>{ui.finChoice=d.v;refreshSheet()},
- save:()=>{if(!C)return;C.items.forEach(it=>{if(!it.status){if(ui.finChoice==='ok'){fill(it);it.status='ok'}else it.status='ko'}});C.end=Date.now();endedCur.add(C.id);
+ save:()=>{if(!C)return;stopClip();C.items.forEach(it=>{if(!it.status){if(ui.finChoice==='ok'){fill(it);it.status='ok'}else it.status='ko'}});C.end=Date.now();endedCur.add(C.id);
   const w=C;W.push(w);C=null;T=null;stopAudio();drawTimer();saveWorkout(w);saveCur();keepAwake(false);go('home');toast('Séance enregistrée')},
+ calm:d=>{ui.calM=Math.min(0,ui.calM+(+d.d));render()},
  exo:d=>{ui.exId=d.id;if(desk)render();else go('exo')},
  hist:d=>{ui.confirmDel=null;openSheet(SH.hist(d.id),true)},
  delw:d=>{if(ui.confirmDel!==d.id){ui.confirmDel=d.id;return refreshSheet()}const w=W.find(x=>x.id===d.id);W=W.filter(x=>x.id!==d.id);if(w)saveWorkout(w,true);closeSheet();render();toast('Séance supprimée')},
@@ -879,7 +932,10 @@ const A={
  ecolor:d=>{const it=pitem(d.u);if(!it)return;const e=lib(it.ex);if(e)e.color=d.v;saveProgram();render();refreshSheet()},
  eband:d=>{const it=pitem(d.u);if(!it)return;it.band=d.v;saveProgram();render();refreshSheet()},
  eremove:d=>{const s=curS();s.items=s.items.filter(x=>x.uid!==d.u);s.items.forEach(e=>{if(e.circuit)e.items=e.items.filter(x=>x.uid!==d.u)});saveProgram();closeSheet();render();toast('Exercice retiré')},
- addex:d=>{ui.addTo=d.g||null;ui.libDel=null;openSheet(SH.add,false,'tall')},
+ addex:d=>{ui.addTo=d.g||null;ui.addCur=false;ui.libDel=null;openSheet(SH.add,false,'tall')},
+ /* En séance : ajouter un exercice (à la séance en cours seulement, pas au programme) */
+ addcur:()=>{if(!C)return;ui.addTo=null;ui.addCur=true;ui.libDel=null;openSheet(SH.add,false,'tall')},
+ notedit:d=>{ui.noteEdit=ui.noteEdit===d.u?null:d.u;refreshSheet();if(ui.noteEdit){const t=$('#sheet [data-f=cnote]');if(t)t.focus()}},
  addcirc:()=>{const c={circuit:true,id:'c'+rid(),name:'',color:CCOLORS[curS().items.filter(e=>e.circuit).length%CCOLORS.length],items:[]};curS().items.push(c);saveProgram();render();setTimeout(()=>{const v=$('#view');v.scrollTop=v.scrollHeight},30);openSheet(SH.gedit(c.id))},
  gedit:d=>openSheet(SH.gedit(d.g)),
  gcolor:d=>{const c=pgroup(d.g);if(!c)return;c.color=d.v;saveProgram();render();refreshSheet()},
@@ -909,6 +965,9 @@ const A={
 };
 function addItem(exId){const s=curS();let tpl=null;P.sessions.forEach(x=>flat(x).forEach(i=>{if(i.ex===exId)tpl=i}));
  const L=lib(exId),dflt=NEWLIB.find(x=>x.id===exId);const n=Object.assign({sets:3,reps:10,hold:30,load:0,band:'',rest:90,note:''},dflt?dflt.d:{},tpl?clone(tpl):{},{uid:rid(),ex:exId});
+ if(ui.addCur&&C){const e=L||{name:'Exercice',type:'reps',color:''};ui.addCur=false;
+  C.items.push({uid:n.uid,ex:exId,cg:null,name:e.name,type:e.type,color:e.color||'',sets:n.sets,reps:n.reps,hold:n.hold,load:n.load,band:n.band,rest:n.rest,note:n.note||'',exec:e.exec||'',done:Array(n.sets).fill(null),status:null});
+  saveProgram();saveCur();render();ui.noteEdit=null;openSheet(SH.ex(n.uid),true);toast('Ajouté à la séance');return}
  const g=ui.addTo&&pgroup(ui.addTo);(g?g.items:s.items).push(n);saveProgram();render();openSheet(SH.eitem(n.uid));
  const el=$(`.eb[data-u="${n.uid}"]`);if(el)el.scrollIntoView({block:'center'})}
 
@@ -925,8 +984,10 @@ document.addEventListener('input',e=>{const t=e.target,f=t.dataset.f;
  else if(f==='exec'){const ex=lib(t.dataset.id);if(ex){ex.exec=t.value;saveProgram()}}
  else if(f==='note'){const it=pitem(t.dataset.u);if(it){it.note=t.value;saveProgram()}}
  else if(f==='k'){const it=pitem(t.dataset.u),v=parseFloat(t.value.replace(',','.'));if(it&&!isNaN(v)){it[t.dataset.k]=Math.max(MIN[t.dataset.k],v);saveProgram();render()}}
+ else if(f==='cnote'){const it=citem(t.dataset.u);if(it){it.note=t.value;saveCur();P.sessions.forEach(x=>flat(x).forEach(i=>{if(i.uid===it.uid)i.note=t.value}));saveProgram();render()}}
+ else if(f==='cexec'){const it=citem(t.dataset.u);if(it){it.exec=t.value;saveCur();const ex=lib(it.ex);if(ex){ex.exec=t.value;saveProgram()}}}
  else if(f==='q'){ui.libDel=null;reAdd()}});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.set==='lockSound'){P.settings.lockSound=t.checked;saveProgram();unlockAudio();if(T){syncAudio();if(!t.checked)stopAudio()}if(T)drawTimer();else render();return}if(t.dataset.set==='autoRest'){P.settings.autoRest=t.checked;saveProgram()}else if(t.dataset.set==='vol'){unlockAudio();playNotes(snd().end('rest'));if(T)syncAudio()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.set==='lockSound'){P.settings.lockSound=t.checked;saveProgram();unlockAudio();if(T){syncAudio();if(!t.checked)stopAudio()}if(T)drawTimer();else render();refreshSheet();return}if(t.dataset.set==='duck'){P.settings.duck=t.checked;saveProgram();unlockAudio();refreshSheet();if(T)drawTimer();return}if(t.dataset.set==='autoRest'){P.settings.autoRest=t.checked;saveProgram()}else if(t.dataset.set==='vol'){unlockAudio();playNotes(sEnd('rest'));if(T)syncAudio()}});
 
 /* ---------- Glisser-déposer : le bloc suit le doigt ---------- */
 let drag=null,lp=null,sw=null;
