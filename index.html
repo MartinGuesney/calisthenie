@@ -822,31 +822,25 @@ function playNow(list,v){list.forEach(n=>{try{const o=ac.createOscillator(),g=ac
 function buzz(){const k=P.settings.sound;try{navigator.vibrate&&navigator.vibrate(k==='agressif'||k==='vibre'?[400,120,400,120,400]:[200,100,200])}catch(e){}}
 function tickBuzz(){if(P.settings.sound==='vibre')try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
 
-/* Piste audio du timer : silence + bips aux bons moments. Un fichier audio qui joue continue
-   quand l'écran se verrouille, contrairement au JavaScript qui est mis en pause. */
-const SR=12000;let au=null,auURL=null;
+/* Piste du timer : silence + bips aux bons moments, calculée d'avance (voir syncAudio) */
+const SR=12000;let trk=null;
 function printNotes(list,buf,off,vol,sr){sr=sr||SR;list.forEach(n=>{const pk=Math.max(.0002,n.amp*vol),st=Math.floor((off+n.at)*sr),len=Math.floor(n.d*sr),k=Math.log(.0001/pk),dd=Math.max(.02,n.d-.012);
  for(let i=0;i<len;i++){const j=st+i;if(j<0||j>=buf.length)continue;const t=i/sr,env=t<.012?pk*t/.012:pk*Math.exp(k*(t-.012)/dd),ph=(n.f*t)%1;
   const w=n.type==='square'?(ph<.5?1:-1):n.type==='triangle'?4*Math.abs(ph-.5)-1:n.type==='sawtooth'?2*ph-1:Math.sin(6.283185307*ph);buf[j]+=w*env}})}
 function buildTrack(){const vol=+P.settings.vol||0,segs=[{kind:T.kind,len:Math.max(0,remT())}].concat(T.queue.map(q=>({kind:q.kind,len:q.sec})));
  const total=segs.reduce((a,s)=>a+s.len,0),buf=new Float32Array(Math.ceil((total+3)*SR));let acc=0;
  if(vol>0)segs.forEach(s=>{acc+=s.len;for(let k=1;k<=3;k++)if(s.len>k+.3)printNotes(sTick(),buf,acc-k,vol);printNotes(sEnd(s.kind),buf,acc,vol)});
- return wav16(buf,SR)}
-function stopAudio(){if(au){try{au.pause()}catch(e){}}if(auURL){URL.revokeObjectURL(auURL);auURL=null}}
-/* Son mixte : écran allumé, des bips courts (la musique baisse puis remonte) ; appli cachée
-   (écran verrouillé) pendant un timer, la piste longue prend le relais. Android met alors la
-   musique en pause, mais les bips sonnent et le timer s'affiche sur l'écran verrouillé. */
+ return buf}
+function stopAudio(){if(trk){try{trk.onended=null;trk.stop()}catch(e){}trk=null}}
+/* Son mixte : écran allumé, des bips courts joués par <audio> (Chrome Android baisse la musique
+   le temps du son). Appli cachée (écran verrouillé, autre appli) pendant un timer : le JS est
+   mis en pause, donc toute la suite des bips est programmée d'avance dans Web Audio. Web Audio
+   se mélange à la musique sans la couper, et n'affiche pas de notification. */
 const isHidden=()=>document.visibilityState==='hidden';
-const hhmm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-function syncAudio(){stopAudio();if(!T||T.paused!=null||!isHidden()||desk||P.settings.sound==='vibre')return;try{if(!au){au=new Audio();au.setAttribute('playsinline','');au.preload='auto'}
- try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}
- auURL=URL.createObjectURL(buildTrack());au.src=auURL;const p=au.play();if(p&&p.catch)p.catch(()=>{});lockInfo()}catch(e){}}
-/* Écran verrouillé : la notification du lecteur audio montre le timer (fin prévue, et ce qui suit) */
-function lockInfo(){if(!T||!('mediaSession' in navigator)||!window.MediaMetadata)return;let t=Date.now()+Math.max(0,remT())*1000;
- const next=T.queue.map(q=>{t+=q.sec*1000;return KN[q.kind]+' jusqu’à '+hhmm(t)}).join(' · ');
- try{navigator.mediaSession.metadata=new MediaMetadata({title:KN[T.kind]+' jusqu’à '+hhmm(Date.now()+Math.max(0,remT())*1000),artist:T.label+(next?' · puis '+next:''),album:'Calisthénie',artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}
- if(!lockInfo.h){lockInfo.h=1;const tg=()=>{if(T)A['t-pause']()};try{navigator.mediaSession.setActionHandler('play',tg);navigator.mediaSession.setActionHandler('pause',tg)}catch(e){}}}
-const trackOn=()=>au&&!au.paused&&!au.ended;
+function syncAudio(){stopAudio();if(!T||T.paused!=null||!isHidden()||desk||P.settings.sound==='vibre'||!ac)return;
+ try{const buf=buildTrack(),ab=ac.createBuffer(1,buf.length,SR);ab.getChannelData(0).set(buf);const src=ac.createBufferSource();src.buffer=ab;src.connect(ac.destination);
+  clearTimeout(susT);const go=()=>{src.start();trk=src;src.onended=()=>{if(trk===src)trk=null}};if(ac.state!=='running')ac.resume().then(go,()=>{});else go()}catch(e){}}
+const trackOn=()=>!!trk;
 async function keepAwake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(C)keepAwake(true);tickTimer();stopAudio();try{if(navigator.audioSession)navigator.audioSession.type='transient'}catch(e){}}else if(T){stopClip();syncAudio()}});
 
