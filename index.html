@@ -119,11 +119,10 @@ span.icon{background:none;box-shadow:none}
 /* Assiduité : un mois, une ligne de pastilles par semaine */
 .cal-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}.cal-h div{flex:1;text-align:center}.cal-h b{display:block;font-size:15px}.cal-h small{color:var(--mute);font-weight:600;font-size:13px}
 .cal-nav{width:38px;height:38px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;flex:none}.cal-nav:disabled{opacity:.3}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 24px;row-gap:10px;text-align:center;font-size:11px;color:var(--mute);font-weight:600;align-items:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:10px;text-align:center;font-size:11px;color:var(--mute);font-weight:600;align-items:center}
 .cal span{display:flex;flex-direction:column;align-items:center;gap:3px}
 .cal i{width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#fff}
 .cal .d i{background:var(--teal)}.cal .t{color:var(--ink)}.cal .t i{box-shadow:inset 0 0 0 2px var(--ink)}.cal .o{opacity:.3}
-.cal .wn{align-self:start;line-height:28px;font-size:13px;font-weight:800;color:var(--ink)}.cal .wn.z{color:var(--mute);opacity:.5}
 .wg{border-radius:28px;padding:8px;background:color-mix(in srgb,var(--cc) 13%,var(--bg));border:2px solid color-mix(in srgb,var(--cc) 50%,transparent)}
 .wg .stack{gap:8px}.wg .ex{box-shadow:none}
 .wg-n{margin:4px 10px 8px;font-size:13px;font-weight:800;color:color-mix(in srgb,var(--cc) 70%,var(--ink))}
@@ -481,7 +480,7 @@ const DEFAULT={
 
 const fixItem=x=>{const o=Object.assign({uid:rid(),sets:3,reps:10,hold:30,load:0,band:'',rest:90,note:''},x);if(!['','1','2','3','4'].includes(String(o.band)))o.band='';return o};
 function normalize(p){p=p&&typeof p==='object'?p:clone(DEFAULT);if(!Array.isArray(p.library))p.library=[];p.library.forEach(e=>{if(!e.type)e.type='reps';if(e.color==null)e.color=''});
- if(!Array.isArray(p.sessions)||!p.sessions.length)p.sessions=clone(DEFAULT.sessions);p.settings=Object.assign({autoRest:true,vol:.7,sound:'doux',warm:10,lockSound:false,duck:true},p.settings||{});
+ if(!Array.isArray(p.sessions)||!p.sessions.length)p.sessions=clone(DEFAULT.sessions);p.settings=Object.assign({autoRest:true,vol:.7,sound:'doux',warm:10},p.settings||{});
  p.sessions.forEach((s,i)=>{s.id=s.id||'s'+(i+1);s.name=s.name??'Séance '+(i+1);s.items=(s.items||[]).map(e=>e&&e.circuit?{circuit:true,id:e.id||'c'+rid(),name:e.name||'',color:OLDC[e.color]||col6(e.color,'#00afb9'),items:(e.items||[]).map(fixItem)}:fixItem(e))});
  p.library.forEach(e=>{if(OLDC[e.color])e.color=OLDC[e.color]});
  if((p.settings.lib||1)<2){const OLD=['tr','po','ss','hb','di','ra','ps','ls','cu','pk','pf','pl'],MAP={tr:'n-pull',ss:'n-ssq',hb:'n-hbh',ra:'n-irow',ps:'n-pis',ls:'n-lsit',pk:'n-ppu',di:'n-rdip'};
@@ -610,10 +609,9 @@ function dayMap(){const m={};W.slice().sort((a,b)=>a.start-b.start).forEach(w=>{
 function calHTML(){const now=new Date(),f=new Date(now.getFullYear(),now.getMonth()+ui.calM,1),y=f.getFullYear(),mo=f.getMonth(),nd=new Date(y,mo+1,0).getDate(),off=(f.getDay()+6)%7;
  const byDay=dayMap(),today=ymd(Date.now()),inM=t=>{const d=new Date(t);return d.getFullYear()===y&&d.getMonth()===mo};
  const n=W.filter(w=>inM(w.start)).length,first=W.reduce((a,w)=>Math.min(a,w.start),Date.now()),canPrev=f.getTime()>new Date(new Date(first).getFullYear(),new Date(first).getMonth(),1).getTime();
- const lbl=f.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});let cells='LMMJVSD'.split('').map(l=>`<span>${l}</span>`).join('')+'<span></span>';
- for(let w=0;w<Math.ceil((off+nd)/7);w++){let c=0;for(let k=0;k<7;k++){const d=new Date(y,mo,1-off+w*7+k),key=ymd(d),num=byDay[key],out=d.getMonth()!==mo;
-   if(num)c+=W.filter(x=>ymd(x.start)===key).length;cells+=`<span class="${num?'d':''} ${key===today?'t':''} ${out?'o':''}"><i>${num?esc(num):''}</i>${d.getDate()}</span>`}
-  cells+=`<b class="wn ${c?'':'z'}" title="Séances cette semaine">${c}</b>`}
+ const lbl=f.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});let cells='LMMJVSD'.split('').map(l=>`<span>${l}</span>`).join('');
+ for(let w=0;w<Math.ceil((off+nd)/7);w++){for(let k=0;k<7;k++){const d=new Date(y,mo,1-off+w*7+k),key=ymd(d),num=byDay[key],out=d.getMonth()!==mo;
+   cells+=`<span class="${num?'d':''} ${key===today?'t':''} ${out?'o':''}"><i>${num?esc(num):''}</i>${d.getDate()}</span>`}}
  return`<section class="card"><div class="cal-h"><button class="cal-nav" data-act="calm" data-d="-1" ${canPrev?'':'disabled'} aria-label="Mois précédent">${I.back}</button><div><b>${esc(lbl[0].toUpperCase()+lbl.slice(1))}</b><small>${n} séance${n>1?'s':''}</small></div><button class="cal-nav" data-act="calm" data-d="1" ${ui.calM<0?'':'disabled'} aria-label="Mois suivant">${I.chev}</button></div><div class="cal">${cells}</div></section>`}
 
 /* ---------- Vues ---------- */
@@ -784,7 +782,7 @@ document.addEventListener('pointerup',()=>{if(!dd)return;if(dd.on){ddEnd();suppr
 
 /* ---------- Son, écran ---------- */
 let ac=null,wl=null;
-function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type=P.settings.lockSound?'auto':duckOn()?'transient':'ambient'}catch(e){}if(P.settings.sound==='vibre')return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='transient'}catch(e){}if(P.settings.sound==='vibre')return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
 /* Sons : chaque son est une liste de notes, jouée en direct (aperçu) ou « imprimée » dans une piste audio */
 const nt=(f,d,at,type,amp)=>({f,d,at:at||0,type:type||'sine',amp:amp||.35});
 const SND={
@@ -794,6 +792,9 @@ const SND={
  agressif:{l:'Agressif',tick:()=>[nt(440,.08,0,'sawtooth',.25)],end:k=>{const o=[];for(let i=0;i<(k==='prep'?1:7);i++)o.push(nt(i%2?622:880,.15,i*.17,'sawtooth',.28),nt(i%2?311:440,.15,i*.17,'square',.14));return o}}
 };
 const snd=()=>SND[P.settings.sound]||SND.doux;
+/* Le curseur de volume avance par pas de 4 dB (de −40 dB à 0 dB) : chaque cran change le volume
+   perçu de façon régulière, alors qu'un curseur linéaire tasse tout vers le haut */
+const volDb=()=>{const v=+P.settings.vol;return v>0?Math.max(-40,Math.min(0,Math.round(20*Math.log10(v)/4)*4)):-40};
 /* Volume : chaque son est poussé au plus fort possible sans saturer (pic à 92 %, 70 % pour les bips 3-2-1) */
 const normC={};
 function loud(list,tgt){const k=JSON.stringify(list);if(!(k in normC)){const end=Math.max(0,...list.map(n=>n.at+n.d)),b=new Float32Array(Math.ceil((end+.05)*SR2));printNotes(list,b,0,1,SR2);let pk=0;for(let i=0;i<b.length;i++)pk=Math.max(pk,Math.abs(b[i]));normC[k]=pk?1/pk:1}
@@ -804,7 +805,7 @@ const sEnd=k=>loud(snd().end(k),.92),sTick=()=>loud(snd().tick(),.7);
    alors que Web Audio se mélange sans la baisser. Les bips 3-2-1 et le son de fin forment
    un seul petit fichier, pour que la musique ne remonte pas entre deux bips. */
 const SR2=24000;let clipAu=null,clipURL=null;
-const duckOn=()=>!desk&&!!P.settings.duck&&!P.settings.lockSound&&P.settings.sound!=='vibre';
+const duckOn=()=>!desk&&P.settings.sound!=='vibre';
 function wav16(buf,sr){const n=buf.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
  for(let i=0;i<n;i++){const x=buf[i]>1?1:buf[i]<-1?-1:buf[i];v.setInt16(44+i*2,Math.round(x*32767),true)}return new Blob([b],{type:'audio/wav'})}
@@ -823,24 +824,31 @@ function tickBuzz(){if(P.settings.sound==='vibre')try{navigator.vibrate&&navigat
 
 /* Piste audio du timer : silence + bips aux bons moments. Un fichier audio qui joue continue
    quand l'écran se verrouille, contrairement au JavaScript qui est mis en pause. */
-const SR=12000;let au=null,auURL=null,auOK=true;
+const SR=12000;let au=null,auURL=null;
 function printNotes(list,buf,off,vol,sr){sr=sr||SR;list.forEach(n=>{const pk=Math.max(.0002,n.amp*vol),st=Math.floor((off+n.at)*sr),len=Math.floor(n.d*sr),k=Math.log(.0001/pk),dd=Math.max(.02,n.d-.012);
  for(let i=0;i<len;i++){const j=st+i;if(j<0||j>=buf.length)continue;const t=i/sr,env=t<.012?pk*t/.012:pk*Math.exp(k*(t-.012)/dd),ph=(n.f*t)%1;
   const w=n.type==='square'?(ph<.5?1:-1):n.type==='triangle'?4*Math.abs(ph-.5)-1:n.type==='sawtooth'?2*ph-1:Math.sin(6.283185307*ph);buf[j]+=w*env}})}
 function buildTrack(){const vol=+P.settings.vol||0,segs=[{kind:T.kind,len:Math.max(0,remT())}].concat(T.queue.map(q=>({kind:q.kind,len:q.sec})));
  const total=segs.reduce((a,s)=>a+s.len,0),buf=new Float32Array(Math.ceil((total+3)*SR));let acc=0;
  if(vol>0)segs.forEach(s=>{acc+=s.len;for(let k=1;k<=3;k++)if(s.len>k+.3)printNotes(sTick(),buf,acc-k,vol);printNotes(sEnd(s.kind),buf,acc,vol)});
- const n=buf.length,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
- w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
- const u8=new Uint8Array(b,44);for(let i=0;i<n;i++){const x=buf[i]>1?1:buf[i]<-1?-1:buf[i];u8[i]=Math.round(128+x*127)}
- return new Blob([b],{type:'audio/wav'})}
+ return wav16(buf,SR)}
 function stopAudio(){if(au){try{au.pause()}catch(e){}}if(auURL){URL.revokeObjectURL(auURL);auURL=null}}
-function syncAudio(){stopAudio();if(!T||T.paused!=null||!auOK||!P.settings.lockSound||P.settings.sound==='vibre')return;try{if(!au){au=new Audio();au.setAttribute('playsinline','');au.preload='auto'}
- auURL=URL.createObjectURL(buildTrack());au.src=auURL;const p=au.play();if(p&&p.catch)p.catch(()=>{auOK=false});
- if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:KN[T.kind]+' · '+T.label,artist:'Calisthénie'})}catch(e){auOK=false}}
-const trackOn=()=>auOK&&au&&!au.paused&&!au.ended;
+/* Son mixte : écran allumé, des bips courts (la musique baisse puis remonte) ; appli cachée
+   (écran verrouillé) pendant un timer, la piste longue prend le relais. Android met alors la
+   musique en pause, mais les bips sonnent et le timer s'affiche sur l'écran verrouillé. */
+const isHidden=()=>document.visibilityState==='hidden';
+const hhmm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+function syncAudio(){stopAudio();if(!T||T.paused!=null||!isHidden()||desk||P.settings.sound==='vibre')return;try{if(!au){au=new Audio();au.setAttribute('playsinline','');au.preload='auto'}
+ try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}
+ auURL=URL.createObjectURL(buildTrack());au.src=auURL;const p=au.play();if(p&&p.catch)p.catch(()=>{});lockInfo()}catch(e){}}
+/* Écran verrouillé : la notification du lecteur audio montre le timer (fin prévue, et ce qui suit) */
+function lockInfo(){if(!T||!('mediaSession' in navigator)||!window.MediaMetadata)return;let t=Date.now()+Math.max(0,remT())*1000;
+ const next=T.queue.map(q=>{t+=q.sec*1000;return KN[q.kind]+' jusqu’à '+hhmm(t)}).join(' · ');
+ try{navigator.mediaSession.metadata=new MediaMetadata({title:KN[T.kind]+' jusqu’à '+hhmm(Date.now()+Math.max(0,remT())*1000),artist:T.label+(next?' · puis '+next:''),album:'Calisthénie',artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}
+ if(!lockInfo.h){lockInfo.h=1;const tg=()=>{if(T)A['t-pause']()};try{navigator.mediaSession.setActionHandler('play',tg);navigator.mediaSession.setActionHandler('pause',tg)}catch(e){}}}
+const trackOn=()=>au&&!au.paused&&!au.ended;
 async function keepAwake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(C)keepAwake(true);tickTimer()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(C)keepAwake(true);tickTimer();stopAudio();try{if(navigator.audioSession)navigator.audioSession.type='transient'}catch(e){}}else if(T){stopClip();syncAudio()}});
 
 /* ---------- Timer : une suite de segments (préparation → maintien → repos) ---------- */
 let T=null;const KN={rest:'Repos',hold:'Maintien',prep:'Prépare-toi',free:'Minuteur'};
@@ -854,7 +862,7 @@ function drawTimer(){const el=$('#timer'),p=$('#tpill');if(!T){el.classList.remo
  <div class="tm-b"><button class="btn soft" data-act="t-skip">${T.kind==='rest'||T.kind==='free'?'Passer':'Terminer'}</button></div>${T.queue.length?`<p class="tm-l" style="margin-top:14px;font-size:13px">Ensuite : ${T.queue.map(q=>KN[q.kind].toLowerCase()+' '+clock(q.sec)).join(', ')}</p>`:''}</div>
  ${ui.tset?`<div class="tset">${soundHTML()}<button class="btn primary" data-act="t-set">OK</button></div>`:''}`;tickTimer()}
 /* Réglages du son, partagés par le timer, le minuteur libre et la roue crantée */
-const soundHTML=()=>{const st=P.settings,vib=st.sound==='vibre';return`<span class="snd-l">Son de fin</span><div class="seg">${['doux','punchy','agressif','vibre'].map(k=>`<button class="${st.sound===k?'on':''}" data-act="snd" data-v="${k}">${SND[k].l}</button>`).join('')}</div>${vib?'':`<div class="vol">${I.vol}<input type="range" min="0" max="100" step="5" data-set="vol" value="${Math.round((+st.vol||0)*100)}" aria-label="Volume"></div>`}<label class="tog" style="margin:0 2px 14px"><input type="checkbox" data-set="lockSound" ${st.lockSound?'checked':''}><span></span>Sonner écran verrouillé</label>${vib||st.lockSound?'':`<label class="tog" style="margin:0 2px 14px"><input type="checkbox" data-set="duck" ${st.duck?'checked':''}><span></span>Baisser la musique pendant les bips</label>`}`};
+const soundHTML=()=>{const st=P.settings,vib=st.sound==='vibre';return`<span class="snd-l">Son de fin</span><div class="seg">${['doux','punchy','agressif','vibre'].map(k=>`<button class="${st.sound===k?'on':''}" data-act="snd" data-v="${k}">${SND[k].l}</button>`).join('')}</div>${vib?'':`<div class="vol">${I.vol}<input type="range" min="-40" max="0" step="4" data-set="vol" value="${volDb()}" aria-label="Volume"></div>`}`};
 /* Fin d'un segment ; quiet = pas de son (passé à la main, ou rattrapage après un écran verrouillé) */
 function endSeg(quiet,now){const f=T.then,k=T.kind;if(!quiet){if(!trackOn()&&!T.clip)playNotes(sEnd(k));buzz()}
  if(T.queue.length){const n=T.queue.shift(),base=now?Date.now():T.end;Object.assign(T,{kind:n.kind,label:n.label,total:n.sec,end:base+n.sec*1000,then:n.then,lb:null,paused:null,clip:false})}else{T=null;ui.tset=false}
@@ -975,7 +983,7 @@ let suppressClick=false;
 document.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.preventDefault();return}const b=e.target.closest('[data-act]');if(!b)return;unlockAudio();const f=A[b.dataset.act];if(f)f(b.dataset,b,e)},true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 document.addEventListener('input',e=>{const t=e.target,f=t.dataset.f;
- if(t.dataset.set==='vol'){P.settings.vol=(+t.value)/100;saveProgram();return}
+ if(t.dataset.set==='vol'){P.settings.vol=Math.pow(10,(+t.value)/20);saveProgram();return}
  if(!f)return;
  if(f==='sname'){curS().name=t.value;saveProgram()}
  else if(f==='dsname'){const ss=P.sessions[+t.dataset.s];if(ss){ss.name=t.value;saveProgram()}}
@@ -987,7 +995,7 @@ document.addEventListener('input',e=>{const t=e.target,f=t.dataset.f;
  else if(f==='cnote'){const it=citem(t.dataset.u);if(it){it.note=t.value;saveCur();P.sessions.forEach(x=>flat(x).forEach(i=>{if(i.uid===it.uid)i.note=t.value}));saveProgram();render()}}
  else if(f==='cexec'){const it=citem(t.dataset.u);if(it){it.exec=t.value;saveCur();const ex=lib(it.ex);if(ex){ex.exec=t.value;saveProgram()}}}
  else if(f==='q'){ui.libDel=null;reAdd()}});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.set==='lockSound'){P.settings.lockSound=t.checked;saveProgram();unlockAudio();if(T){syncAudio();if(!t.checked)stopAudio()}if(T)drawTimer();else render();refreshSheet();return}if(t.dataset.set==='duck'){P.settings.duck=t.checked;saveProgram();unlockAudio();refreshSheet();if(T)drawTimer();return}if(t.dataset.set==='autoRest'){P.settings.autoRest=t.checked;saveProgram()}else if(t.dataset.set==='vol'){unlockAudio();playNotes(sEnd('rest'));if(T)syncAudio()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.set==='autoRest'){P.settings.autoRest=t.checked;saveProgram()}else if(t.dataset.set==='vol'){unlockAudio();playNotes(sEnd('rest'));if(T)syncAudio()}});
 
 /* ---------- Glisser-déposer : le bloc suit le doigt ---------- */
 let drag=null,lp=null,sw=null;
