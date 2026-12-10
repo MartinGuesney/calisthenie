@@ -139,6 +139,10 @@ span.icon{background:none;box-shadow:none}
 .sets{margin:14px 0 6px}
 .set{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 .set:last-child{border:0}
+.set{flex-wrap:wrap}.set .kg{flex-basis:100%;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-right:52px}.set .kg small{color:var(--mute);font-weight:700;font-size:13px}.set .kg .step{background:none;border:1px solid var(--line)}.set .kg .step button{height:36px}
+.addset{display:flex;align-items:center;gap:6px;margin:2px 0 8px;padding:6px 10px;border:0;border-radius:10px;background:none;color:var(--teal);font-weight:700;font-size:14px}
+.addset .ic{width:16px;height:16px}
+.lasth{margin-top:18px}.lasth table{font-size:13px}
 .set .lbl{flex:1;font-weight:700;font-size:14px;color:var(--mute)}
 .set.on .lbl{color:var(--ink)}
 .step{display:flex;align-items:center;background:var(--soft);border-radius:14px}
@@ -598,6 +602,11 @@ const curS=()=>P.sessions[ui.editIdx];
 const pitem=u=>flat(curS()).find(x=>x.uid===u);
 const pgroup=g=>curS().items.find(e=>e.circuit&&e.id===g);
 function valsText(it){const v=it.done.filter(x=>x!=null);return v.length?v.join(' · ')+(it.type==='hold'?' s':''):'—'}
+function kgAt(it,i){const k=it.kg&&it.kg[i];return k!=null?k:+it.load||0}
+function loadText(it){const k=it.done.map((v,i)=>v!=null?kgAt(it,i):null).filter(x=>x!=null);
+ if(k.length&&k.some(x=>x>0)){const u=[...new Set(k)];return esc((u.length===1?fmtNum(u[0]):k.map(fmtNum).join(' · '))+' kg')}
+ return it.load>0?esc(fmtNum(it.load))+' kg':it.band?bandHTML(it.band):'—'}
+const histRows=list=>`<table><thead><tr><th>Date</th><th>Séries</th><th>Charge</th><th></th></tr></thead><tbody>${list.map(p=>`<tr><td>${esc(shortDate(p.t))}</td><td>${esc(valsText(p.it))}</td><td>${loadText(p.it)}</td><td class="${p.it.status==='ok'?'okc':p.it.status==='ko'?'koc':''}">${p.it.status==='ok'?'✓':p.it.status==='ko'?'✕':p.it.status==='skip'?'−':''}</td></tr>`).join('')}</tbody></table>`;
 function series(id){const out=[];W.slice().sort((a,b)=>a.start-b.start).forEach(w=>w.items.forEach(it=>{if(it.ex!==id)return;const v=it.done.filter(x=>x!=null);if(v.length)out.push({t:w.start,total:v.reduce((a,b)=>a+b,0),it})}));return out}
 /* Regroupe les éléments consécutifs d'un même circuit */
 function grouped(items,circ,card){let o='',i=0;while(i<items.length){const g=items[i].cg;if(!g||!circ||!circ[g]){o+=card(items[i]);i++;continue}let j=i;while(j<items.length&&items[j].cg===g)j++;const c=circ[g];
@@ -650,7 +659,7 @@ V.exo=()=>{const s=series(ui.exId);if(!s.length)return V.progress();const L=s[s.
  return`<header class="top"><button class="icon" data-act="go" data-v="progress" aria-label="Retour">${I.back}</button><h1 class="h2 grow center">${esc(lib(ui.exId)?.name||L.it.name)}</h1><span class="icon"></span></header>
  <div class="card hero"><small>Volume de la dernière séance</small><b class="big">${L.total}<span>${u}</span></b><small>${s.length>1?esc((d>=0?'+':'')+d+u+' depuis le '+shortDate(F.t)):'Première mesure, le '+esc(shortDate(L.t))}</small></div>
  <div class="card" style="margin-top:12px"><div class="fig" id="chart"></div><small class="capt">${h?'Secondes tenues':'Répétitions'} par séance</small></div>
- <h2 class="sec">Détail</h2><div class="card"><table><thead><tr><th>Date</th><th>Séries</th><th>Charge</th><th></th></tr></thead><tbody>${s.slice().reverse().map(p=>`<tr><td>${esc(shortDate(p.t))}</td><td>${esc(valsText(p.it))}</td><td>${p.it.load>0?esc(fmtNum(p.it.load))+' kg':p.it.band?bandHTML(p.it.band):'—'}</td><td class="${p.it.status==='ok'?'okc':p.it.status==='ko'?'koc':''}">${p.it.status==='ok'?'✓':p.it.status==='ko'?'✕':p.it.status==='skip'?'−':''}</td></tr>`).join('')}</tbody></table></div>`};
+ <h2 class="sec">Détail</h2><div class="card">${histRows(s.slice().reverse())}</div>`};
 
 const ebHTML=it=>`<article class="eb" data-u="${esc(it.uid)}"><button class="grip" aria-label="Déplacer ${esc(exName(it.ex))}">${I.grip}</button><button class="ebody" data-act="eitem" data-u="${esc(it.uid)}"><b>${dot(exColor(it.ex))}${esc(exName(it.ex))}</b><small>${esc(tgt(asW(it)))}${metaHTML(it)?' · '+metaHTML(it):''}</small></button></article>`;
 V.edit=()=>{const s=curS();
@@ -671,12 +680,13 @@ SH.open=i=>()=>{const s=P.sessions[i];if(!s)return'';const same=C&&C.sid===s.id;
  return head(s.name)+`<p class="sub">${flat(s).length} exercices · ~${fmtMin(estMin(s))}</p><ol class="mini">${s.items.map(e=>e.circuit?(e.name?`<li class="ch" style="--cc:${col6(e.color,'#00afb9')}">${esc(e.name)}</li>`:'')+e.items.map(x=>li(x,e.color)).join(''):li(e)).join('')}</ol>
  ${C&&!same?`<p class="warn">« ${esc(C.sname)} » est en cours. Démarrer celle-ci l’abandonnera.</p>`:''}<button class="btn primary big" data-act="${same?'go':'start'}" data-v="workout" data-i="${i}">${same?'Reprendre la séance':'Démarrer la séance'}</button>`};
 SH.ex=u=>()=>{const it=citem(u);if(!it)return'';const tg=target(it),h=it.type==='hold',hh=it.type!=='reps',un=h?' s':'';
- const ed=ui.noteEdit===u;
+ const ed=ui.noteEdit===u,wk=it.load>0||(it.kg||[]).some(x=>x>0),past=series(it.ex).slice(-5).reverse();
  return head(it.name)+`<p class="tgt lg">${esc(tgt(it))}</p>${metaHTML(it)?`<p class="meta">${metaHTML(it)}</p>`:''}${ed?`<label class="field" style="margin-top:12px"><span>Remarques</span><textarea class="notes short" data-f="cnote" data-u="${esc(u)}" maxlength="400">${esc(it.note||'')}</textarea></label><label class="field"><span>Exécution</span><textarea class="notes" data-f="cexec" data-u="${esc(u)}" maxlength="600">${esc(it.exec||'')}</textarea></label><button class="btn soft" data-act="notedit" data-u="${esc(u)}">OK</button>`:`${it.note?`<p class="nlab">Remarques</p><p class="notebox">${esc(it.note)}</p>`:''}${it.exec?`<p class="nlab">Exécution</p><p class="notebox">${esc(it.exec)}</p>`:''}<button class="nedit" data-act="notedit" data-u="${esc(u)}">${I.edit}${it.note||it.exec?'Modifier les remarques':'Ajouter des remarques'}</button>`}
- <div class="sets">${it.done.map((v,i)=>`<div class="set ${v!=null?'on':''}"><span class="lbl">Série ${i+1}</span><div class="step"><button data-act="sv" data-u="${esc(u)}" data-i="${i}" data-d="-1" aria-label="Moins">−</button><b>${esc(v??tg)}${un}</b><button data-act="sv" data-u="${esc(u)}" data-i="${i}" data-d="1" aria-label="Plus">+</button></div>${h?`<button class="play" data-act="hold" data-u="${esc(u)}" data-i="${i}" aria-label="Lancer le maintien de la série ${i+1}">${I.play}</button>`:''}<button class="tick" data-act="tick" data-u="${esc(u)}" data-i="${i}" aria-label="Série ${i+1} faite">${I.check}</button></div>`).join('')}</div>
+ <div class="sets">${it.done.map((v,i)=>`<div class="set ${v!=null?'on':''}"><span class="lbl">Série ${i+1}</span><div class="step"><button data-act="sv" data-u="${esc(u)}" data-i="${i}" data-d="-1" aria-label="Moins">−</button><b>${esc(v??tg)}${un}</b><button data-act="sv" data-u="${esc(u)}" data-i="${i}" data-d="1" aria-label="Plus">+</button></div>${h?`<button class="play" data-act="hold" data-u="${esc(u)}" data-i="${i}" aria-label="Lancer le maintien de la série ${i+1}">${I.play}</button>`:''}<button class="tick" data-act="tick" data-u="${esc(u)}" data-i="${i}" aria-label="Série ${i+1} faite">${I.check}</button>${wk?`<div class="kg"><small>Charge</small><div class="step"><button data-act="kv" data-u="${esc(u)}" data-i="${i}" data-d="-1" aria-label="Moins de charge">−</button><b>${esc(fmtNum(kgAt(it,i)))} kg</b><button data-act="kv" data-u="${esc(u)}" data-i="${i}" data-d="1" aria-label="Plus de charge">+</button></div></div>`:''}</div>`).join('')}</div>
+ <button class="addset" data-act="addset" data-u="${esc(u)}">${I.plus}Ajouter une série</button>
  <div class="tbtns">${it.rest?`<button class="tbtn rest" data-act="rest" data-u="${esc(u)}">${I.timer}Repos ${clock(it.rest)}</button>`:''}${hh?`<button class="tbtn hold" data-act="holdfree" data-u="${esc(u)}">${I.timer}Maintien ${clock(it.hold)}</button>`:''}</div>
  <label class="tog"><input type="checkbox" data-set="autoRest" ${P.settings.autoRest?'checked':''}><span></span>Repos automatique après chaque série</label>
- <div class="seg"><button class="${it.status==='ok'?'on ok':''}" data-act="status" data-u="${esc(u)}" data-v="ok">Objectif atteint</button><button class="${it.status==='ko'?'on ko':''}" data-act="status" data-u="${esc(u)}" data-v="ko">Non atteint</button><button class="${it.status==='skip'?'on':''}" data-act="status" data-u="${esc(u)}" data-v="skip">Passé</button></div>`};
+ <div class="seg"><button class="${it.status==='ok'?'on ok':''}" data-act="status" data-u="${esc(u)}" data-v="ok">Objectif atteint</button><button class="${it.status==='ko'?'on ko':''}" data-act="status" data-u="${esc(u)}" data-v="ko">Non atteint</button><button class="${it.status==='skip'?'on':''}" data-act="status" data-u="${esc(u)}" data-v="skip">Passé</button></div>${past.length?`<p class="nlab lasth">${past.length>1?past.length+' dernières séances':'Dernière séance'}</p><div class="card">${histRows(past)}</div>`:''}`};
 SH.finish=()=>{if(!C)return'';const pend_=C.items.filter(x=>!x.status),ok=C.items.filter(x=>x.status==='ok').length;
  return head('Terminer la séance ?')+`<p class="sub">${esc(fmtDur(Date.now()-C.start))} · ${ok}/${counted(C.items).length} objectifs atteints pour l’instant</p>
  ${pend_.length?`<p style="margin:16px 2px 8px;font-weight:700">${pend_.length} exercice${pend_.length>1?'s':''} sans statut</p><ol class="mini" style="margin-top:0">${pend_.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(tgt(x))}</span></li>`).join('')}</ol>
@@ -902,6 +912,8 @@ const A={
  ex:d=>{ui.noteEdit=null;openSheet(SH.ex(d.u),true)},
  quick:d=>{const it=citem(d.u);if(!it)return;if(it.status==='ok')it.status=null;else{fill(it);it.status='ok'}upd()},
  tick:d=>{const it=citem(d.u),i=+d.i;if(!it)return;if(it.done[i]!=null){it.done[i]=null;it.status=null;upd()}else{it.done[i]=target(it);autoStatus(it);upd();restAfter(it)}},
+ kv:d=>{const it=citem(d.u),i=+d.i;if(!it)return;if(!it.kg)it.kg=[];it.kg[i]=Math.max(0,Math.round((kgAt(it,i)+(+d.d))*100)/100);upd()},
+ addset:d=>{const it=citem(d.u);if(!it)return;it.done.push(null);if(it.kg)it.kg.push(null);it.sets=it.done.length;if(it.status==='ok'||it.status==='ko')it.status=null;upd()},
  sv:d=>{const it=citem(d.u),i=+d.i;if(!it)return;const st=it.type==='hold'?5:1;it.done[i]=Math.max(0,(it.done[i]??target(it))+(+d.d)*st);autoStatus(it);upd()},
  status:d=>{const it=citem(d.u);if(!it)return;if(it.status===d.v)it.status=null;else{it.status=d.v;if(d.v==='ok')fill(it)}upd()},
  rest:d=>{const it=citem(d.u);if(it)startTimer('rest',it.rest,'Après '+it.name)},
