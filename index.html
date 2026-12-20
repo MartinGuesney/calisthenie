@@ -81,7 +81,7 @@ span.icon{background:none;box-shadow:none}
 .sess small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .sess .names{margin-top:8px;font-size:13px}
 .tag{font-style:normal;font-size:12px;font-weight:700;background:var(--coral);color:#fff;border-radius:999px;padding:3px 9px}
-.up{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;background:var(--teal);color:#fff;vertical-align:-3px;margin-left:6px;flex:none}.up .ic{width:14px;height:14px;stroke-width:3}
+.up{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;background:var(--teal);color:#fff;vertical-align:-3px;margin-left:6px;flex:none}.up .ic{width:14px;height:14px;color:#fff!important;fill:#fff!important}.up .ic .f{fill:#fff!important}.up{forced-color-adjust:none;color-scheme:only light}
 .upbox{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--teal) 14%,transparent);font-size:14px;line-height:1.35}.upbox .up{margin:1px 0 0}.updis{display:block;margin:6px 0 0;padding:0;border:0;background:none;color:var(--teal);font-weight:700;font-size:13px}
 .mrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:var(--card);border-radius:20px;padding:12px 12px 12px 14px;box-shadow:var(--shadow);margin-bottom:10px}
 .mrow .num{width:42px;height:42px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}.mrow .num .ic{width:20px;height:20px;color:var(--mute)}
@@ -443,7 +443,7 @@ const I={
  trash:ic('<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>'),
  vol:ic('<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),
  sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>'),moon:ic('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
- more:ic('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'),box:ic('<path d="M4 8h16v12H4zM3 4h18v4H3zM10 12h4"/>'),list:ic('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),up:ic('<path d="M12 19V5M6 11l6-6 6 6"/>'),gear:ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')
+ more:ic('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'),box:ic('<path d="M4 8h16v12H4zM3 4h18v4H3zM10 12h4"/>'),list:ic('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),up:ic('<path class="f" d="M12 3.5 20 12h-5v8.5H9V12H4z"/>'),gear:ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')
 };
 /* Élastiques de l'utilisateur ; couleurs d'exercices ; couleurs de circuits */
 const BANDS=[{v:'',c:''},{v:'1',c:'#cbd4cb'},{v:'2',c:'#d3ebc8'},{v:'3',c:'#79dae0'},{v:'4',c:'#fed76e'}];
@@ -894,35 +894,23 @@ function buzz(){const k=P.settings.sound;try{navigator.vibrate&&navigator.vibrat
 function tickBuzz(){if(P.settings.sound==='vibre')try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
 
 /* Piste du timer : silence + bips aux bons moments, calculée d'avance (voir syncAudio) */
-const SR=12000;let trk=null,grp=[];
+const SR=12000;let trk=null;
 function printNotes(list,buf,off,vol,sr){sr=sr||SR;list.forEach(n=>{const pk=Math.max(.0002,n.amp*vol),st=Math.floor((off+n.at)*sr),len=Math.floor(n.d*sr),k=Math.log(.0001/pk),dd=Math.max(.02,n.d-.012);
  for(let i=0;i<len;i++){const j=st+i;if(j<0||j>=buf.length)continue;const t=i/sr,env=t<.012?pk*t/.012:pk*Math.exp(k*(t-.012)/dd),ph=(n.f*t)%1;
   const w=n.type==='square'?(ph<.5?1:-1):n.type==='triangle'?4*Math.abs(ph-.5)-1:n.type==='sawtooth'?2*ph-1:Math.sin(6.283185307*ph);buf[j]+=w*env}})}
-function stopAudio(){if(trk){try{trk.onended=null;trk.stop()}catch(e){}trk=null}grp.forEach(g=>{clearTimeout(g.to);if(g.src)try{g.src.stop()}catch(e){}});grp=[]}
+function buildTrack(){const vol=+P.settings.vol||0,segs=[{kind:T.kind,len:Math.max(0,remT())}].concat(T.queue.map(q=>({kind:q.kind,len:q.sec})));
+ const total=segs.reduce((a,s)=>a+s.len,0),buf=new Float32Array(Math.ceil((total+3)*SR));let acc=0;
+ if(vol>0)segs.forEach(s=>{acc+=s.len;for(let k=1;k<=3;k++)if(s.len>k+.3)printNotes(sTick(),buf,acc-k,vol);printNotes(sEnd(s.kind),buf,acc,vol)});
+ return buf}
+function stopAudio(){if(trk){try{trk.onended=null;trk.stop()}catch(e){}trk=null}}
 /* Son mixte : écran allumé, des bips courts joués par <audio> (Chrome Android baisse la musique
-   le temps du son). Appli cachée (écran verrouillé, autre appli) pendant un timer : le JS peut être
-   mis en pause, donc chaque groupe de bips (3-2-1 + fin) est programmé d'avance dans Web Audio,
-   qui se mélange à la musique sans la couper et sans notification. Un silence en boucle garde
-   l'audio actif entre deux groupes.
-   ESSAI (ducking écran verrouillé) : un peu avant chaque groupe, si le JS tourne encore, on rejoue
-   ce qui reste du groupe en petit fichier <audio> (pour que la musique baisse) et on coupe sa copie
-   Web Audio. Si le JS est endormi, rien ne se passe et Web Audio sonne comme avant. */
+   le temps du son). Appli cachée (écran verrouillé, autre appli) pendant un timer : le JS est
+   mis en pause, donc toute la suite des bips est programmée d'avance dans Web Audio. Web Audio
+   se mélange à la musique sans la couper, et n'affiche pas de notification. */
 const isHidden=()=>document.visibilityState==='hidden';
 function syncAudio(){stopAudio();if(!T||T.paused!=null||!isHidden()||desk||P.settings.sound==='vibre'||!ac)return;
- try{const vol=+P.settings.vol||0,segs=[{kind:T.kind,len:Math.max(0,remT())}].concat(T.queue.map(q=>({kind:q.kind,len:q.sec})));
-  const keep=ac.createBufferSource();keep.buffer=ac.createBuffer(1,SR,SR);keep.loop=true;keep.connect(ac.destination);clearTimeout(susT);
-  const go=()=>{const t0=ac.currentTime,tot=segs.reduce((x,y)=>x+y.len,0);keep.start();keep.stop(t0+tot+4);keep.onended=()=>{if(trk===keep)trk=null};trk=keep;if(!(vol>0))return;let acc=0;
-   segs.forEach(sg=>{acc+=sg.len;const L=[];for(let k=3;k>=1;k--)if(sg.len>k+.3)sTick().forEach(n=>L.push(Object.assign({},n,{at:n.at+acc-k})));sEnd(sg.kind).forEach(n=>L.push(Object.assign({},n,{at:n.at+acc})));
-    const g0=Math.max(0,Math.min(...L.map(n=>n.at))),end=Math.max(...L.map(n=>n.at+n.d)),buf=new Float32Array(Math.ceil((end-g0+.1)*SR));
-    printNotes(L.map(n=>Object.assign({},n,{at:n.at-g0})),buf,0,vol);const ab=ac.createBuffer(1,buf.length,SR);ab.getChannelData(0).set(buf);
-    const src=ac.createBufferSource();src.buffer=ab;src.connect(ac.destination);src.start(t0+g0);
-    const g={src,L,to:null};grp.push(g);g.to=setTimeout(()=>takeOver(g,t0,vol),Math.max(0,(g0-.6)*1000))})};
-  if(ac.state!=='running')ac.resume().then(go,()=>{});else go()}catch(e){}}
-function takeOver(g,t0,vol){if(!isHidden()||!g.src||!grp.includes(g))return;const now=ac.currentTime-t0,rest=g.L.filter(n=>n.at>now+.08);if(!rest.length)return;
- const end=Math.max(...rest.map(n=>n.at+n.d))-now;if(end>4.6)return;
- try{const b=new Float32Array(Math.ceil((end+.08)*SR2));printNotes(rest.map(n=>Object.assign({},n,{at:n.at-now})),b,0,vol,SR2);stopClip();
-  if(!clipAu){clipAu=new Audio();clipAu.setAttribute('playsinline','')}clipURL=URL.createObjectURL(wav16(b,SR2));clipAu.src=clipURL;
-  const p=clipAu.play();if(p&&p.then)p.then(()=>{if(g.src){try{g.src.stop()}catch(e){}g.src=null}},()=>{})}catch(e){}}
+ try{const buf=buildTrack(),ab=ac.createBuffer(1,buf.length,SR);ab.getChannelData(0).set(buf);const src=ac.createBufferSource();src.buffer=ab;src.connect(ac.destination);
+  clearTimeout(susT);const go=()=>{src.start();trk=src;src.onended=()=>{if(trk===src)trk=null}};if(ac.state!=='running')ac.resume().then(go,()=>{});else go()}catch(e){}}
 const trackOn=()=>!!trk;
 async function keepAwake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(C)keepAwake(true);tickTimer();stopAudio();try{if(navigator.audioSession)navigator.audioSession.type='transient'}catch(e){}}else if(T){stopClip();syncAudio()}});
