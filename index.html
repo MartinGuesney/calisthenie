@@ -81,6 +81,8 @@ span.icon{background:none;box-shadow:none}
 .sess small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .sess .names{margin-top:8px;font-size:13px}
 .tag{font-style:normal;font-size:12px;font-weight:700;background:var(--coral);color:#fff;border-radius:999px;padding:3px 9px}
+.up{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;background:var(--teal);color:#fff;vertical-align:-3px;margin-left:6px;flex:none}.up .ic{width:14px;height:14px;stroke-width:3}
+.upbox{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--teal) 14%,transparent);font-size:14px;line-height:1.35}.upbox .up{margin:1px 0 0}.updis{display:block;margin:6px 0 0;padding:0;border:0;background:none;color:var(--teal);font-weight:700;font-size:13px}
 .mrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:var(--card);border-radius:20px;padding:12px 12px 12px 14px;box-shadow:var(--shadow);margin-bottom:10px}
 .mrow .num{width:42px;height:42px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}.mrow .num .ic{width:20px;height:20px;color:var(--mute)}
 .mrow b{display:block;font-weight:800}.mrow small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.mrow>.ic{color:var(--mute);width:20px;height:20px;flex:none}
@@ -441,7 +443,7 @@ const I={
  trash:ic('<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>'),
  vol:ic('<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),
  sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>'),moon:ic('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
- more:ic('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'),box:ic('<path d="M4 8h16v12H4zM3 4h18v4H3zM10 12h4"/>'),list:ic('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),gear:ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')
+ more:ic('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'),box:ic('<path d="M4 8h16v12H4zM3 4h18v4H3zM10 12h4"/>'),list:ic('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),up:ic('<path d="M12 19V5M6 11l6-6 6 6"/>'),gear:ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')
 };
 /* Élastiques de l'utilisateur ; couleurs d'exercices ; couleurs de circuits */
 const BANDS=[{v:'',c:''},{v:'1',c:'#cbd4cb'},{v:'2',c:'#d3ebc8'},{v:'3',c:'#79dae0'},{v:'4',c:'#fed76e'}];
@@ -628,6 +630,28 @@ function loadText(it){const k=it.done.map((v,i)=>v!=null?kgAt(it,i):null).filter
  if(k.length&&k.some(x=>x>0)){const u=[...new Set(k)];return esc((u.length===1?fmtNum(u[0]):k.map(fmtNum).join(' · '))+' kg')}
  return it.load>0?esc(fmtNum(it.load))+' kg':it.band?bandHTML(it.band):'—'}
 const histRows=list=>`<table><thead><tr><th>Date</th><th>Séries</th><th>Charge</th><th></th></tr></thead><tbody>${list.map(p=>`<tr><td>${esc(shortDate(p.t))}</td><td>${esc(valsText(p.it))}</td><td>${loadText(p.it)}</td><td class="${p.it.status==='ok'?'okc':p.it.status==='ko'?'koc':''}">${p.it.status==='ok'?'✓':p.it.status==='ko'?'✕':p.it.status==='skip'?'−':''}</td></tr>`).join('')}</tbody></table>`;
+/* Signal « pense à progresser » : jamais automatique, juste un rappel.
+   On regarde la dernière fois où l'exercice a été fait, et on ne compte que les séries faites
+   dans des conditions au moins aussi dures que celles prévues : même élastique, et charge ≥ charge prévue.
+   Ainsi 30 tractions au poids du corps ne comptent pas pour des tractions lestées, et si tu as déjà
+   monté la charge ou les reps dans le programme, l'ancien dépassement ne compte plus.
+   Signal si toutes les séries prévues atteignent l'objectif ET que le total dépasse le prévu
+   d'au moins 3 reps. Pour un maintien : 10 % du temps total prévu, au moins 1 s par série et
+   au plus 10 s (3 × 5 s de front lever → +3 s ; 3 × 30 s → +9 s ; 3 × 60 s → +10 s).
+   « Masquer ce rappel » le cache jusqu'à la prochaine séance où l'exercice dépasse de nouveau. */
+function lastPerf(ex){let best=null;W.forEach(w=>{if(best&&w.start<=best.w.start)return;const x=w.items.find(i=>i.ex===ex&&i.status!=='skip'&&i.done.some(v=>v!=null));if(x)best={w,x}});return best}
+function upHint(it){const type=exType(it.ex)||it.type,h=type==='hold',tg=+(h?it.hold:it.reps)||0,n=+it.sets||0;if(!tg||!n)return null;
+ const lp=lastPerf(it.ex);if(!lp)return null;const x=lp.x,pl=+it.load||0;
+ if(String(x.band||'')!==String(it.band||''))return null;
+ const v=x.done.map((d,i)=>d!=null&&(pl<=0||kgAt(x,i)>=pl)?+d:null);
+ if(v.length<n||v.slice(0,n).some(d=>d==null||d<tg))return null;
+ const tot=v.reduce((a,d)=>a+(d||0),0),plan=n*tg,extra=tot-plan;if(extra<(h?Math.min(10,Math.max(n,Math.round(plan*.1))):3))return null;
+ const pi=allS().flatMap(flat).find(y=>y.uid===it.uid);if(pi&&pi.upOff===lp.w.id)return null;
+ return{extra,tot,plan,h,t:lp.w.start,kg:pl>0}}
+function fixUpBox(it){const sh=$('#sheet'),ob=sh.querySelector('.upbox'),nb=upBox(it);if(ob){if(nb)ob.outerHTML=nb;else ob.remove()}else if(nb){const r=sh.querySelector('.srow');if(r)r.insertAdjacentHTML('beforebegin',nb)}}
+const upIc=it=>upHint(it)?`<span class="up" title="Tu as dépassé le volume prévu : pense à monter">${I.up}</span>`:'';
+function upBox(it){const u=upHint(it);if(!u)return'';const un=u.h?' s':' reps';
+ return`<p class="upbox"><span class="up">${I.up}</span><span>Le ${esc(shortDate(u.t))} : ${u.tot}${un} au total pour un objectif de ${u.plan}${un} (+${u.extra}${un}). ${u.h?'Pense à allonger le maintien ou à passer à une version plus dure.':u.kg?'Pense à monter la charge ou les répétitions.':'Pense à monter les répétitions, ou à ajouter de la charge.'}<button class="updis" data-act="updis" data-u="${esc(it.uid)}">Masquer ce rappel</button></span></p>`}
 function series(id){const out=[];W.slice().sort((a,b)=>a.start-b.start).forEach(w=>w.items.forEach(it=>{if(it.ex!==id)return;const v=it.done.filter(x=>x!=null);if(v.length)out.push({t:w.start,total:v.reduce((a,b)=>a+b,0),it})}));return out}
 /* Regroupe les éléments consécutifs d'un même circuit */
 function grouped(items,circ,card){let o='',i=0;while(i<items.length){const g=items[i].cg;if(!g||!circ||!circ[g]){o+=card(items[i]);i++;continue}let j=i;while(j<items.length&&items[j].cg===g)j++;const c=circ[g];
@@ -657,7 +681,7 @@ V.home=()=>{const n=suggest(),mon=midnight(Date.now())-((new Date().getDay()+6)%
  <section class="card week"><div class="wk-h"><b>Cette semaine</b><small>${cnt} séance${cnt>1?'s':''}</small></div><div class="wk">${days.map(d=>`<span class="${d.num?'d':''} ${d.today?'t':''}"><i>${d.num?esc(d.num):''}</i>${d.l}</span>`).join('')}</div></section>
  <p class="sync" id="sync">${SYNC[syncState]}</p>`};
 
-const exCard=it=>`<article class="ex ${it.status||''}" role="button" tabindex="0" data-act="ex" data-u="${esc(it.uid)}"><div class="grow"><h3>${dot(it.color)}${esc(it.name)}</h3><p class="tgt">${esc(tgt(it))}</p>${metaHTML(it)?`<p class="meta">${metaHTML(it)}</p>`:''}${it.note?`<p class="note">${esc(it.note.replace(/\s*\n+\s*/g,' · '))}</p>`:''}<div class="dots">${it.done.map(x=>`<i class="${x!=null?'on':''}"></i>`).join('')}</div></div><button class="chk" data-act="quick" data-u="${esc(it.uid)}" aria-label="Valider ${esc(it.name)}">${it.status==='ko'?I.x:it.status==='skip'?I.minus:I.check}</button></article>`;
+const exCard=it=>`<article class="ex ${it.status||''}" role="button" tabindex="0" data-act="ex" data-u="${esc(it.uid)}"><div class="grow"><h3>${dot(it.color)}${esc(it.name)}${upIc(it)}</h3><p class="tgt">${esc(tgt(it))}</p>${metaHTML(it)?`<p class="meta">${metaHTML(it)}</p>`:''}${it.note?`<p class="note">${esc(it.note.replace(/\s*\n+\s*/g,' · '))}</p>`:''}<div class="dots">${it.done.map(x=>`<i class="${x!=null?'on':''}"></i>`).join('')}</div></div><button class="chk" data-act="quick" data-u="${esc(it.uid)}" aria-label="Valider ${esc(it.name)}">${it.status==='ko'?I.x:it.status==='skip'?I.minus:I.check}</button></article>`;
 V.workout=()=>{if(!C)return V.home();const n=C.items.length,v=C.items.filter(x=>x.status).length;
  return`<header class="top"><button class="icon" data-act="go" data-v="home" aria-label="Retour à l’accueil">${I.back}</button><div class="grow center"><h1 class="h2">${esc(C.sname)}</h1><p class="sub" id="elapsed">${clockLong(Date.now()-C.start)}</p></div><button class="icon" data-act="timers" aria-label="Minuteur">${I.timer}</button><button class="icon" data-act="abort" aria-label="Abandonner la séance">${I.x}</button></header>
  <div class="prog"><div class="bar"><i style="width:${n?v/n*100:0}%"></i></div><small>${v} / ${n} validés</small></div>
@@ -688,7 +712,7 @@ V.seances=()=>`<header class="top"><button class="icon" data-act="go" data-v="ho
  <h2 class="sec" style="margin-top:8px">Séances du moment</h2>${P.sessions.map((x,i)=>`<button class="mrow" data-act="sman" data-i="${i}"><span class="num">${i+1}</span><span class="grow"><b>${esc(x.name)}</b><small>${esc(sInfo(x))}</small></span>${I.more}</button>`).join('')}
  <h2 class="sec">Autres séances</h2>${P.reserve.length?P.reserve.map((x,k)=>`<button class="mrow" data-act="sman" data-i="${k+3}"><span class="num">${I.box}</span><span class="grow"><b>${esc(x.name)}</b><small>${esc(sInfo(x))}</small></span>${I.more}</button>`).join(''):'<p class="empty">Aucune autre séance. Crée-en une, ou duplique une séance du moment.</p>'}
  <button class="add solo" data-act="snew">${I.plus}Nouvelle séance</button>`;
-const ebHTML=it=>`<article class="eb" data-u="${esc(it.uid)}"><button class="grip" aria-label="Déplacer ${esc(exName(it.ex))}">${I.grip}</button><button class="ebody" data-act="eitem" data-u="${esc(it.uid)}"><b>${dot(exColor(it.ex))}${esc(exName(it.ex))}</b><small>${esc(tgt(asW(it)))}${metaHTML(it)?' · '+metaHTML(it):''}</small></button></article>`;
+const ebHTML=it=>`<article class="eb" data-u="${esc(it.uid)}"><button class="grip" aria-label="Déplacer ${esc(exName(it.ex))}">${I.grip}</button><button class="ebody" data-act="eitem" data-u="${esc(it.uid)}"><b>${dot(exColor(it.ex))}${esc(exName(it.ex))}${upIc(it)}</b><small>${esc(tgt(asW(it)))}${metaHTML(it)?' · '+metaHTML(it):''}</small></button></article>`;
 V.edit=()=>{const s=curS();
  return`<header class="top"><button class="icon" data-act="go" data-v="home" aria-label="Retour">${I.back}</button><h1 class="h2 grow center">Éditer</h1><button class="pill" data-act="go" data-v="home">OK</button></header>
  <div class="seg">${P.sessions.map((x,i)=>`<button class="${i===ui.editIdx?'on':''}" data-act="etab" data-i="${i}">Séance ${i+1}</button>`).join('')}${ui.editIdx>=3?`<button class="on">${esc(s.name||'Séance')}</button>`:''}</div>
@@ -711,12 +735,12 @@ SH.sman=i=>()=>{const s=allS()[i];if(!s)return'';const act=i<3,k=i-3;
  :`<p class="nlab sm">Utiliser comme séance du moment</p>${P.sessions.map((a,n)=>`<button class="lrow" data-act="sswap" data-a="${n}" data-r="${k}"><span class="grow"><b>Séance ${n+1}</b><small>À la place de « ${esc(a.name)} », qui sera mise de côté</small></span>${I.chev}</button>`).join('')}
  <button class="btn ghost danger" style="margin-top:8px" data-act="sdel" data-r="${k}">Supprimer cette séance</button>`}`};
 SH.open=i=>()=>{const s=P.sessions[i];if(!s)return'';const same=C&&C.sid===s.id;
- const li=(it,c)=>`<li class="${c?'inc':''}" ${c?`style="--cc:${col6(c,'#00afb9')}"`:''}><b>${dot(exColor(it.ex))}${esc(exName(it.ex))}</b><span>${esc(tgt(asW(it)))}</span></li>`;
+ const li=(it,c)=>`<li class="${c?'inc':''}" ${c?`style="--cc:${col6(c,'#00afb9')}"`:''}><b>${dot(exColor(it.ex))}${esc(exName(it.ex))}${upIc(it)}</b><span>${esc(tgt(asW(it)))}</span></li>`;
  return head(s.name)+`<p class="sub">${flat(s).length} exercices · ~${fmtMin(estMin(s))}</p><ol class="mini">${s.items.map(e=>e.circuit?(e.name?`<li class="ch" style="--cc:${col6(e.color,'#00afb9')}">${esc(e.name)}</li>`:'')+e.items.map(x=>li(x,e.color)).join(''):li(e)).join('')}</ol>
  ${C&&!same?`<p class="warn">« ${esc(C.sname)} » est en cours. Démarrer celle-ci l’abandonnera.</p>`:''}<button class="btn primary big" data-act="${same?'go':'start'}" data-v="workout" data-i="${i}">${same?'Reprendre la séance':'Démarrer la séance'}</button>`};
 SH.ex=u=>()=>{const it=citem(u);if(!it)return'';const tg=target(it),h=it.type==='hold',hh=it.type!=='reps',un=h?' s':'';
  const ed=ui.noteEdit===u,wk=it.load>0||(it.kg||[]).some(x=>x>0),past=series(it.ex).slice(-5).reverse();
- return head(it.name)+`<p class="tgt lg">${esc(tgt(it))}</p>${metaHTML(it)?`<p class="meta">${metaHTML(it)}</p>`:''}${ed?`<label class="field" style="margin-top:12px"><span>Remarques</span><textarea class="notes short" data-f="cnote" data-u="${esc(u)}" maxlength="400">${esc(it.note||'')}</textarea></label><label class="field"><span>Exécution</span><textarea class="notes" data-f="cexec" data-u="${esc(u)}" maxlength="600">${esc(it.exec||'')}</textarea></label><button class="btn soft" data-act="notedit" data-u="${esc(u)}">OK</button>`:`${it.note?`<p class="nlab">Remarques</p><p class="notebox">${esc(it.note)}</p>`:''}${it.exec?`<p class="nlab">Exécution</p><p class="notebox">${esc(it.exec)}</p>`:''}<button class="nedit" data-act="notedit" data-u="${esc(u)}">${I.edit}${it.note||it.exec?'Modifier les remarques':'Ajouter des remarques'}</button>`}
+ return head(it.name)+`<p class="tgt lg">${esc(tgt(it))}</p>${metaHTML(it)?`<p class="meta">${metaHTML(it)}</p>`:''}${upBox(it)}${ed?`<label class="field" style="margin-top:12px"><span>Remarques</span><textarea class="notes short" data-f="cnote" data-u="${esc(u)}" maxlength="400">${esc(it.note||'')}</textarea></label><label class="field"><span>Exécution</span><textarea class="notes" data-f="cexec" data-u="${esc(u)}" maxlength="600">${esc(it.exec||'')}</textarea></label><button class="btn soft" data-act="notedit" data-u="${esc(u)}">OK</button>`:`${it.note?`<p class="nlab">Remarques</p><p class="notebox">${esc(it.note)}</p>`:''}${it.exec?`<p class="nlab">Exécution</p><p class="notebox">${esc(it.exec)}</p>`:''}<button class="nedit" data-act="notedit" data-u="${esc(u)}">${I.edit}${it.note||it.exec?'Modifier les remarques':'Ajouter des remarques'}</button>`}
  <div class="sets">${it.done.map((v,i)=>`<div class="set ${v!=null?'on':''}"><span class="lbl">Série ${i+1}</span><div class="step"><button data-act="sv" data-u="${esc(u)}" data-i="${i}" data-d="-1" aria-label="Moins">−</button><b>${esc(v??tg)}${un}</b><button data-act="sv" data-u="${esc(u)}" data-i="${i}" data-d="1" aria-label="Plus">+</button></div>${h?`<button class="play" data-act="hold" data-u="${esc(u)}" data-i="${i}" aria-label="Lancer le maintien de la série ${i+1}">${I.play}</button>`:''}<button class="tick" data-act="tick" data-u="${esc(u)}" data-i="${i}" aria-label="Série ${i+1} faite">${I.check}</button>${wk?`<div class="kg"><small>Charge</small><div class="step"><button data-act="kv" data-u="${esc(u)}" data-i="${i}" data-d="-1" aria-label="Moins de charge">−</button><b>${esc(fmtNum(kgAt(it,i)))} kg</b><button data-act="kv" data-u="${esc(u)}" data-i="${i}" data-d="1" aria-label="Plus de charge">+</button></div></div>`:''}</div>`).join('')}</div>
  <button class="addset" data-act="addset" data-u="${esc(u)}">${I.plus}Ajouter une série</button>
  <div class="tbtns">${it.rest?`<button class="tbtn rest" data-act="rest" data-u="${esc(u)}">${I.timer}Repos ${clock(it.rest)}</button>`:''}${hh?`<button class="tbtn hold" data-act="holdfree" data-u="${esc(u)}">${I.timer}Maintien ${clock(it.hold)}</button>`:''}</div>
@@ -734,7 +758,7 @@ SH.eitem=u=>()=>{const it=pitem(u);if(!it)return'';const ex=lib(it.ex)||{id:it.e
  return head(ex.name)+`<label class="field"><span>Nom de l’exercice</span><input data-f="exname" data-id="${esc(ex.id)}" value="${esc(ex.name)}" maxlength="40"></label>
  <div class="field"><span>Couleur de l’exercice</span><div class="chips">${XCOLORS.map(c=>`<button class="chip dot ${(ex.color||'')===c.v?'on':''}" data-act="ecolor" data-u="${esc(u)}" data-v="${c.v}" aria-label="${c.l}" title="${c.l}"><i style="background:${c.v||'transparent'}"></i></button>`).join('')}</div></div>
  <div class="seg">${TYPES.map(x=>`<button class="${t===x.v?'on':''}" data-act="etype" data-u="${esc(u)}" data-v="${x.v}">${x.l}</button>`).join('')}</div>
- ${stepRow('Séries','sets',it)}${t!=='hold'?stepRow('Répétitions','reps',it):''}${t!=='reps'?stepRow('Maintien (s)','hold',it):''}${stepRow('Charge (kg)','load',it)}${stepRow('Repos (s)','rest',it)}
+ ${upBox(it)}${stepRow('Séries','sets',it)}${t!=='hold'?stepRow('Répétitions','reps',it):''}${t!=='reps'?stepRow('Maintien (s)','hold',it):''}${stepRow('Charge (kg)','load',it)}${stepRow('Repos (s)','rest',it)}
  <div class="field" style="margin-top:10px"><span>Élastique</span><div class="chips">${BANDS.map(b=>`<button class="chip ${(it.band||'')===b.v?'on':''}" data-act="eband" data-u="${esc(u)}" data-v="${b.v}">${b.v?`<i style="background:${b.c}"></i>${b.v}`:'Aucun'}</button>`).join('')}</div></div>
  <label class="field"><span>Remarques</span><textarea class="notes short" data-f="note" data-u="${esc(u)}" maxlength="400">${esc(it.note||'')}</textarea></label>
  <label class="field"><span>Exécution</span><textarea class="notes" data-f="exec" data-id="${esc(ex.id)}" maxlength="600">${esc(ex.exec||'')}</textarea></label>
@@ -786,7 +810,7 @@ function applyLayout(){const d=deskMQ.matches&&!forcePhone,first=!document.body.
  closeSheet();desk=d;document.body.dataset.layout=d?'desk':'phone';const mv=[$('.scrim'),$('#sheet'),$('#toast')];
  if(d){$('#dwrap').append(...mv);$('#view').innerHTML=''}else{phone.append(...mv);$('#dmain').innerHTML=''}if(!first)render()}
 deskMQ.addEventListener('change',applyLayout);
-const deskEx=(it,si)=>`<article class="eb dx" data-u="${esc(it.uid)}">${ui.dedit?`<span class="grip" aria-hidden="true">${I.grip}</span>`:''}<button class="ebody" data-act="deitem" data-s="${si}" data-u="${esc(it.uid)}"><b>${dot(exColor(it.ex))}${esc(exName(it.ex))}</b><small>${esc(tgt(asW(it)))}${metaHTML(it)?' · '+metaHTML(it):''}</small>${it.note?`<small class="dnote">${esc(it.note.replace(/\s*\n+\s*/g,' · '))}</small>`:''}</button>${ui.dedit?`<button class="trash" data-act="dremove" data-s="${si}" data-u="${esc(it.uid)}" aria-label="Retirer ${esc(exName(it.ex))}">${I.trash}</button>`:''}</article>`;
+const deskEx=(it,si)=>`<article class="eb dx" data-u="${esc(it.uid)}">${ui.dedit?`<span class="grip" aria-hidden="true">${I.grip}</span>`:''}<button class="ebody" data-act="deitem" data-s="${si}" data-u="${esc(it.uid)}"><b>${dot(exColor(it.ex))}${esc(exName(it.ex))}${upIc(it)}</b><small>${esc(tgt(asW(it)))}${metaHTML(it)?' · '+metaHTML(it):''}</small>${it.note?`<small class="dnote">${esc(it.note.replace(/\s*\n+\s*/g,' · '))}</small>`:''}</button>${ui.dedit?`<button class="trash" data-act="dremove" data-s="${si}" data-u="${esc(it.uid)}" aria-label="Retirer ${esc(exName(it.ex))}">${I.trash}</button>`:''}</article>`;
 const deskCirc=(e,si)=>`<section class="cg" data-g="${esc(e.id)}" style="--cc:${col6(e.color,'#00afb9')}">${e.name||ui.dedit?`<div class="cg-h">${ui.dedit?`<span class="grip" aria-hidden="true">${I.grip}</span>`:''}<button class="cg-t" data-act="dgedit" data-s="${si}" data-g="${esc(e.id)}">${e.name?esc(e.name):'<em>Circuit sans nom</em>'}</button></div>`:''}<div class="cg-list">${e.items.map(x=>deskEx(x,si)).join('')}${ui.dedit?'<p class="cg-empty">Glisse des exercices ici</p>':''}</div>${ui.dedit?`<button class="cg-add" data-act="daddex" data-s="${si}" data-g="${esc(e.id)}">${I.plus}Exercice</button>`:''}</section>`;
 function deskProg(){const n=suggest(),ri=ui.dedit&&ui.dres?P.reserve.findIndex(x=>x.id===ui.dres):-1,cols=ri>=0?P.sessions.concat([P.reserve[ri]]):P.sessions;
  return`<main class="dgrid ${ui.dedit?'editing':''} ${ri>=0?'four':''}">${cols.map((s,j)=>{const i=j<3?j:3+ri;return`<section class="dcol ${j>=3?'res':''}"><div class="dc-h"><span class="num ${i===n?'nx':''}">${j<3?i+1:I.box}</span><div class="grow">${ui.dedit?`<input class="dname" data-f="dsname" data-s="${i}" value="${esc(s.name)}" maxlength="40" aria-label="Nom de la séance ${i+1}">`:`<h2>${esc(s.name)}</h2>`}<small>${j<3?`${flat(s).length} exercices · ~${fmtMin(estMin(s))}${i===n?' · suggérée':''}`:'Mise de côté'}</small></div>${j>=3?`<button class="icon" data-act="dresx" aria-label="Fermer cette séance">${I.x}</button>`:`<button class="icon" data-act="sman" data-i="${i}" aria-label="Options de la séance">${I.more}</button>`}</div>
@@ -870,23 +894,35 @@ function buzz(){const k=P.settings.sound;try{navigator.vibrate&&navigator.vibrat
 function tickBuzz(){if(P.settings.sound==='vibre')try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
 
 /* Piste du timer : silence + bips aux bons moments, calculée d'avance (voir syncAudio) */
-const SR=12000;let trk=null;
+const SR=12000;let trk=null,grp=[];
 function printNotes(list,buf,off,vol,sr){sr=sr||SR;list.forEach(n=>{const pk=Math.max(.0002,n.amp*vol),st=Math.floor((off+n.at)*sr),len=Math.floor(n.d*sr),k=Math.log(.0001/pk),dd=Math.max(.02,n.d-.012);
  for(let i=0;i<len;i++){const j=st+i;if(j<0||j>=buf.length)continue;const t=i/sr,env=t<.012?pk*t/.012:pk*Math.exp(k*(t-.012)/dd),ph=(n.f*t)%1;
   const w=n.type==='square'?(ph<.5?1:-1):n.type==='triangle'?4*Math.abs(ph-.5)-1:n.type==='sawtooth'?2*ph-1:Math.sin(6.283185307*ph);buf[j]+=w*env}})}
-function buildTrack(){const vol=+P.settings.vol||0,segs=[{kind:T.kind,len:Math.max(0,remT())}].concat(T.queue.map(q=>({kind:q.kind,len:q.sec})));
- const total=segs.reduce((a,s)=>a+s.len,0),buf=new Float32Array(Math.ceil((total+3)*SR));let acc=0;
- if(vol>0)segs.forEach(s=>{acc+=s.len;for(let k=1;k<=3;k++)if(s.len>k+.3)printNotes(sTick(),buf,acc-k,vol);printNotes(sEnd(s.kind),buf,acc,vol)});
- return buf}
-function stopAudio(){if(trk){try{trk.onended=null;trk.stop()}catch(e){}trk=null}}
+function stopAudio(){if(trk){try{trk.onended=null;trk.stop()}catch(e){}trk=null}grp.forEach(g=>{clearTimeout(g.to);if(g.src)try{g.src.stop()}catch(e){}});grp=[]}
 /* Son mixte : écran allumé, des bips courts joués par <audio> (Chrome Android baisse la musique
-   le temps du son). Appli cachée (écran verrouillé, autre appli) pendant un timer : le JS est
-   mis en pause, donc toute la suite des bips est programmée d'avance dans Web Audio. Web Audio
-   se mélange à la musique sans la couper, et n'affiche pas de notification. */
+   le temps du son). Appli cachée (écran verrouillé, autre appli) pendant un timer : le JS peut être
+   mis en pause, donc chaque groupe de bips (3-2-1 + fin) est programmé d'avance dans Web Audio,
+   qui se mélange à la musique sans la couper et sans notification. Un silence en boucle garde
+   l'audio actif entre deux groupes.
+   ESSAI (ducking écran verrouillé) : un peu avant chaque groupe, si le JS tourne encore, on rejoue
+   ce qui reste du groupe en petit fichier <audio> (pour que la musique baisse) et on coupe sa copie
+   Web Audio. Si le JS est endormi, rien ne se passe et Web Audio sonne comme avant. */
 const isHidden=()=>document.visibilityState==='hidden';
 function syncAudio(){stopAudio();if(!T||T.paused!=null||!isHidden()||desk||P.settings.sound==='vibre'||!ac)return;
- try{const buf=buildTrack(),ab=ac.createBuffer(1,buf.length,SR);ab.getChannelData(0).set(buf);const src=ac.createBufferSource();src.buffer=ab;src.connect(ac.destination);
-  clearTimeout(susT);const go=()=>{src.start();trk=src;src.onended=()=>{if(trk===src)trk=null}};if(ac.state!=='running')ac.resume().then(go,()=>{});else go()}catch(e){}}
+ try{const vol=+P.settings.vol||0,segs=[{kind:T.kind,len:Math.max(0,remT())}].concat(T.queue.map(q=>({kind:q.kind,len:q.sec})));
+  const keep=ac.createBufferSource();keep.buffer=ac.createBuffer(1,SR,SR);keep.loop=true;keep.connect(ac.destination);clearTimeout(susT);
+  const go=()=>{const t0=ac.currentTime,tot=segs.reduce((x,y)=>x+y.len,0);keep.start();keep.stop(t0+tot+4);keep.onended=()=>{if(trk===keep)trk=null};trk=keep;if(!(vol>0))return;let acc=0;
+   segs.forEach(sg=>{acc+=sg.len;const L=[];for(let k=3;k>=1;k--)if(sg.len>k+.3)sTick().forEach(n=>L.push(Object.assign({},n,{at:n.at+acc-k})));sEnd(sg.kind).forEach(n=>L.push(Object.assign({},n,{at:n.at+acc})));
+    const g0=Math.max(0,Math.min(...L.map(n=>n.at))),end=Math.max(...L.map(n=>n.at+n.d)),buf=new Float32Array(Math.ceil((end-g0+.1)*SR));
+    printNotes(L.map(n=>Object.assign({},n,{at:n.at-g0})),buf,0,vol);const ab=ac.createBuffer(1,buf.length,SR);ab.getChannelData(0).set(buf);
+    const src=ac.createBufferSource();src.buffer=ab;src.connect(ac.destination);src.start(t0+g0);
+    const g={src,L,to:null};grp.push(g);g.to=setTimeout(()=>takeOver(g,t0,vol),Math.max(0,(g0-.6)*1000))})};
+  if(ac.state!=='running')ac.resume().then(go,()=>{});else go()}catch(e){}}
+function takeOver(g,t0,vol){if(!isHidden()||!g.src||!grp.includes(g))return;const now=ac.currentTime-t0,rest=g.L.filter(n=>n.at>now+.08);if(!rest.length)return;
+ const end=Math.max(...rest.map(n=>n.at+n.d))-now;if(end>4.6)return;
+ try{const b=new Float32Array(Math.ceil((end+.08)*SR2));printNotes(rest.map(n=>Object.assign({},n,{at:n.at-now})),b,0,vol,SR2);stopClip();
+  if(!clipAu){clipAu=new Audio();clipAu.setAttribute('playsinline','')}clipURL=URL.createObjectURL(wav16(b,SR2));clipAu.src=clipURL;
+  const p=clipAu.play();if(p&&p.then)p.then(()=>{if(g.src){try{g.src.stop()}catch(e){}g.src=null}},()=>{})}catch(e){}}
 const trackOn=()=>!!trk;
 async function keepAwake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(C)keepAwake(true);tickTimer();stopAudio();try{if(navigator.audioSession)navigator.audioSession.type='transient'}catch(e){}}else if(T){stopClip();syncAudio()}});
@@ -944,6 +980,8 @@ const A={
  sdel:d=>{const k=+d.r,s=P.reserve[k];if(!s)return;P.reserve.splice(k,1);if(ui.dres===s.id)ui.dres=null;ui.editIdx=0;saveProgram();closeSheet();render();
   toastUndo('« '+s.name+' » supprimée',()=>{P.reserve.splice(Math.min(k,P.reserve.length),0,s);saveProgram();render()})},
  dresx:()=>{ui.dres=null;render()},
+ updis:d=>{const pi=allS().flatMap(flat).find(x=>x.uid===d.u),lp=pi&&lastPerf(pi.ex);if(!lp)return;const was=pi.upOff;pi.upOff=lp.w.id;saveProgram();render();refreshSheet();
+  toastUndo('Rappel masqué',()=>{if(was==null)delete pi.upOff;else pi.upOff=was;saveProgram();render();refreshSheet()})},
  dphone:()=>{forcePhone=true;try{localStorage.setItem('calis.phone','1')}catch(e){}applyLayout()},
  ddesk:()=>{forcePhone=false;try{localStorage.removeItem('calis.phone')}catch(e){}applyLayout()},
  dsettings:()=>openSheet(SH.settings,true),
@@ -960,7 +998,7 @@ const A={
  tick:d=>{const it=citem(d.u),i=+d.i;if(!it)return;if(it.done[i]!=null){it.done[i]=null;it.status=null;upd()}else{it.done[i]=target(it);autoStatus(it);upd();restAfter(it)}},
  kv:d=>{const it=citem(d.u),i=+d.i;if(!it)return;if(!it.kg)it.kg=[];it.kg[i]=Math.max(0,Math.round((kgAt(it,i)+(+d.d))*100)/100);upd()},
  addset:d=>{const it=citem(d.u);if(!it)return;it.done.push(null);if(it.kg)it.kg.push(null);it.sets=it.done.length;if(it.status==='ok'||it.status==='ko')it.status=null;upd()},
- sv:d=>{const it=citem(d.u),i=+d.i;if(!it)return;const st=it.type==='hold'?5:1;it.done[i]=Math.max(0,(it.done[i]??target(it))+(+d.d)*st);autoStatus(it);upd()},
+ sv:d=>{const it=citem(d.u),i=+d.i;if(!it)return;const st=it.type==='hold'?(target(it)<=20?1:5):1;it.done[i]=Math.max(0,(it.done[i]??target(it))+(+d.d)*st);autoStatus(it);upd()},
  status:d=>{const it=citem(d.u);if(!it)return;if(it.status===d.v)it.status=null;else{it.status=d.v;if(d.v==='ok')fill(it)}upd()},
  rest:d=>{const it=citem(d.u);if(it)startTimer('rest',it.rest,'Après '+it.name)},
  hold:d=>{const it=citem(d.u);if(it)holdSet(it,+d.i)},
@@ -986,7 +1024,7 @@ const A={
  delw:d=>{if(ui.confirmDel!==d.id){ui.confirmDel=d.id;return refreshSheet()}const w=W.find(x=>x.id===d.id);W=W.filter(x=>x.id!==d.id);if(w)saveWorkout(w,true);closeSheet();render();toast('Séance supprimée')},
  etab:d=>{ui.editIdx=+d.i;render()},
  eitem:d=>openSheet(SH.eitem(d.u)),
- estep:(d,b)=>{const it=pitem(d.u),k=d.k;if(!it)return;it[k]=Math.max(MIN[k],Math.round(((+it[k]||0)+(+d.d)*STEP[k])*100)/100);const inp=b.parentElement.querySelector('input');if(inp)inp.value=fmtNum(it[k]);saveProgram();render()},
+ estep:(d,b)=>{const it=pitem(d.u),k=d.k;if(!it)return;it[k]=Math.max(MIN[k],Math.round(((+it[k]||0)+(+d.d)*STEP[k])*100)/100);const inp=b.parentElement.querySelector('input');if(inp)inp.value=fmtNum(it[k]);saveProgram();render();fixUpBox(it)},
  etype:d=>{const it=pitem(d.u);if(!it)return;const e=lib(it.ex);if(e)e.type=d.v;saveProgram();render();refreshSheet()},
  ecolor:d=>{const it=pitem(d.u);if(!it)return;const e=lib(it.ex);if(e)e.color=d.v;saveProgram();render();refreshSheet()},
  eband:d=>{const it=pitem(d.u);if(!it)return;it.band=d.v;saveProgram();render();refreshSheet()},
@@ -1042,7 +1080,7 @@ document.addEventListener('input',e=>{const t=e.target,f=t.dataset.f;
  else if(f==='gname'){const c=pgroup(t.dataset.g);if(c){c.name=t.value;const h=$('#shTitle');if(h)h.textContent=t.value||'Circuit';saveProgram();render()}}
  else if(f==='exec'){const ex=lib(t.dataset.id);if(ex){ex.exec=t.value;saveProgram()}}
  else if(f==='note'){const it=pitem(t.dataset.u);if(it){it.note=t.value;saveProgram()}}
- else if(f==='k'){const it=pitem(t.dataset.u),v=parseFloat(t.value.replace(',','.'));if(it&&!isNaN(v)){it[t.dataset.k]=Math.max(MIN[t.dataset.k],v);saveProgram();render()}}
+ else if(f==='k'){const it=pitem(t.dataset.u),v=parseFloat(t.value.replace(',','.'));if(it&&!isNaN(v)){it[t.dataset.k]=Math.max(MIN[t.dataset.k],v);saveProgram();render();fixUpBox(it)}}
  else if(f==='cnote'){const it=citem(t.dataset.u);if(it){it.note=t.value;saveCur();allS().forEach(x=>flat(x).forEach(i=>{if(i.uid===it.uid)i.note=t.value}));saveProgram();render()}}
  else if(f==='cexec'){const it=citem(t.dataset.u);if(it){it.exec=t.value;saveCur();const ex=lib(it.ex);if(ex){ex.exec=t.value;saveProgram()}}}
  else if(f==='q'){ui.libDel=null;reAdd()}});
